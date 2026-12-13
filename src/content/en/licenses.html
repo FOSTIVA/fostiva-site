@@ -1,0 +1,252 @@
+<h1>Licences and credits</h1>
+<p class="lead prose">Fostiva stands on the shoulders of many open projects and of research teams. Here is who, and under which licence.</p>
+
+<section aria-labelledby="gpl">
+  <h2 id="gpl">Fostiva's own code: {{ app.code_license }}</h2>
+  <div class="prose">
+    <p>Fostiva is free software under the GNU General Public License version 3. <a href="{{ links.gpl_text }}">Full text of the licence</a>. Source code: <a href="{{ links.source_repo }}">public repository</a>.</p>
+    <p>Developed by {{ credits.developer }}.</p>
+  </div>
+</section>
+
+<section aria-labelledby="ai">
+  <h2 id="ai">The AI DJ models: Essentia, MTG-UPF</h2>
+  <div class="prose">
+    <p>The DJ's analysis uses machine-learning models from the <strong>Essentia</strong> project by the <strong>Music Technology Group (MTG), Universitat Pompeu Fabra</strong> in Barcelona: danceability, genres, mood and instruments, built on the Discogs-EffNet, MusiCNN and MTG-Jamendo families of models. <a href="{{ links.essentia_models }}">Essentia models page</a>.</p>
+    <p>These models are published under the <a href="{{ links.cc_by_nc_sa }}">Creative Commons BY-NC-SA 4.0</a> licence. That is a <strong>non-commercial</strong> licence, and Fostiva therefore stays strictly non-commercial. The TFLite files bundled in the app are converted from the originals; the ONNX file is the original as published. They are not included in the public source repository. These model files are not covered by the GPL v3: they keep their own licence.</p>
+    <p>If you use or build on these models, please cite the works listed on the Essentia models page, which are the reference for citations. The research behind them is by Bogdanov, Alonso-Jiménez, Pons, Serra and colleagues.</p>
+    <p>MTG-UPF confirmed in writing that CC BY-NC-SA 4.0 is the licence that applies to these models and that converting them to other formats is allowed under the same licence. This credit does not imply that MTG-UPF or Essentia endorses Fostiva.</p>
+    <p>Official attribution:</p>
+    <div class="note"><p>This product uses <a href="{{ links.essentia_home }}">Essentia</a> models, developed by <a href="{{ links.mtg_home }}">MTG</a>, under the CC BY-NC-SA license.</p></div>
+  </div>
+</section>
+
+<section aria-labelledby="libs">
+  <h2 id="libs">Libraries inside the app</h2>
+  <div class="prose">
+    <p>Fostiva 1.0.0 contains 197 third-party components fetched by Gradle, plus one library added by hand. This list was generated from the build of the published file with the Licensee tool.</p>
+    <p>By licence: 192 under Apache 2.0, 2 under BSD 3-Clause, 2 under MIT and 1 under LGPL 2.1 or later. All of these are compatible with the GPL v3 licence that covers Fostiva's own code.</p>
+    <h3>Added by hand</h3>
+    <ul>
+      <li><strong>TarsosDSP 2.4</strong> (audio signal processing, used by the Smart Shuffle analysis): GPL v3. It is bundled as a local file because it is not published on the usual Android repositories.</li>
+      <li>The AI DJ models: see the section above (Creative Commons BY-NC-SA 4.0).</li>
+    </ul>
+    <details>
+      <summary>All 197 components, with version and licence</summary>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Component</th><th>Version</th><th>Licence</th></tr></thead>
+        <tbody>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Activity</a><br><small>androidx.activity:activity</small></td><td>1.10.0</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Activity Compose</a><br><small>androidx.activity:activity-compose</small></td><td>1.10.0</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Activity Kotlin Extensions</a><br><small>androidx.activity:activity-ktx</small></td><td>1.10.0</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Annotation</a><br><small>androidx.annotation:annotation</small></td><td>1.8.1</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Experimental annotation</a><br><small>androidx.annotation:annotation-experimental</small></td><td>1.4.1</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Annotation</a><br><small>androidx.annotation:annotation-jvm</small></td><td>1.8.1</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Android AppCompat Library</a><br><small>androidx.appcompat:appcompat</small></td><td>1.6.1</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Android Resources Library</a><br><small>androidx.appcompat:appcompat-resources</small></td><td>1.6.1</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Android Arch-Common</a><br><small>androidx.arch.core:core-common</small></td><td>2.2.0</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Android Arch-Runtime</a><br><small>androidx.arch.core:core-runtime</small></td><td>2.2.0</td><td>Apache 2.0</td></tr>
+        <tr><td>AndroidX Autofill<br><small>androidx.autofill:autofill</small></td><td>1.0.0</td><td>Apache 2.0</td></tr>
+        <tr><td>Android Support CardView v7<br><small>androidx.cardview:cardview</small></td><td>1.0.0</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">collections</a><br><small>androidx.collection:collection</small></td><td>1.4.4</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">collections</a><br><small>androidx.collection:collection-jvm</small></td><td>1.4.4</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Collections Kotlin Extensions</a><br><small>androidx.collection:collection-ktx</small></td><td>1.4.4</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Compose Animation</a><br><small>androidx.compose.animation:animation</small></td><td>1.7.6</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Compose Animation</a><br><small>androidx.compose.animation:animation-android</small></td><td>1.7.6</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Compose Animation Core</a><br><small>androidx.compose.animation:animation-core</small></td><td>1.7.6</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Compose Animation Core</a><br><small>androidx.compose.animation:animation-core-android</small></td><td>1.7.6</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Compose Foundation</a><br><small>androidx.compose.foundation:foundation</small></td><td>1.7.6</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Compose Foundation</a><br><small>androidx.compose.foundation:foundation-android</small></td><td>1.7.6</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Compose Layouts</a><br><small>androidx.compose.foundation:foundation-layout</small></td><td>1.7.6</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Compose Layouts</a><br><small>androidx.compose.foundation:foundation-layout-android</small></td><td>1.7.6</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Compose Material Icons Core</a><br><small>androidx.compose.material:material-icons-core</small></td><td>1.7.6</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Compose Material Icons Core</a><br><small>androidx.compose.material:material-icons-core-android</small></td><td>1.7.6</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Compose Material Icons Extended</a><br><small>androidx.compose.material:material-icons-extended</small></td><td>1.7.6</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Compose Material Icons Extended</a><br><small>androidx.compose.material:material-icons-extended-android</small></td><td>1.7.6</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Compose Material Ripple</a><br><small>androidx.compose.material:material-ripple</small></td><td>1.7.6</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Compose Material Ripple</a><br><small>androidx.compose.material:material-ripple-android</small></td><td>1.7.6</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Compose Material3 Components</a><br><small>androidx.compose.material3:material3</small></td><td>1.3.1</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Compose Material3 Components</a><br><small>androidx.compose.material3:material3-android</small></td><td>1.3.1</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Compose Runtime</a><br><small>androidx.compose.runtime:runtime</small></td><td>1.7.6</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Compose Runtime</a><br><small>androidx.compose.runtime:runtime-android</small></td><td>1.7.6</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Compose Saveable</a><br><small>androidx.compose.runtime:runtime-saveable</small></td><td>1.7.6</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Compose Saveable</a><br><small>androidx.compose.runtime:runtime-saveable-android</small></td><td>1.7.6</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Compose UI</a><br><small>androidx.compose.ui:ui</small></td><td>1.7.6</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Compose UI</a><br><small>androidx.compose.ui:ui-android</small></td><td>1.7.6</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Compose Geometry</a><br><small>androidx.compose.ui:ui-geometry</small></td><td>1.7.6</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Compose Geometry</a><br><small>androidx.compose.ui:ui-geometry-android</small></td><td>1.7.6</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Compose Graphics</a><br><small>androidx.compose.ui:ui-graphics</small></td><td>1.7.6</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Compose Graphics</a><br><small>androidx.compose.ui:ui-graphics-android</small></td><td>1.7.6</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Compose UI Text</a><br><small>androidx.compose.ui:ui-text</small></td><td>1.7.6</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Compose UI Text</a><br><small>androidx.compose.ui:ui-text-android</small></td><td>1.7.6</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Compose UI Preview Tooling</a><br><small>androidx.compose.ui:ui-tooling-preview</small></td><td>1.7.6</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Compose UI Preview Tooling</a><br><small>androidx.compose.ui:ui-tooling-preview-android</small></td><td>1.7.6</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Compose Unit</a><br><small>androidx.compose.ui:ui-unit</small></td><td>1.7.6</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Compose Unit</a><br><small>androidx.compose.ui:ui-unit-android</small></td><td>1.7.6</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Compose Util</a><br><small>androidx.compose.ui:ui-util</small></td><td>1.7.6</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Compose Util</a><br><small>androidx.compose.ui:ui-util-android</small></td><td>1.7.6</td><td>Apache 2.0</td></tr>
+        <tr><td>AndroidX Futures<br><small>androidx.concurrent:concurrent-futures</small></td><td>1.1.0</td><td>Apache 2.0</td></tr>
+        <tr><td>AndroidX Futures Kotlin Extensions<br><small>androidx.concurrent:concurrent-futures-ktx</small></td><td>1.1.0</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://android.googlesource.com/platform/tools/sherpa">Android ConstraintLayout</a><br><small>androidx.constraintlayout:constraintlayout</small></td><td>2.0.1</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://android.googlesource.com/platform/tools/sherpa">Android ConstraintLayout Solver</a><br><small>androidx.constraintlayout:constraintlayout-solver</small></td><td>2.0.1</td><td>Apache 2.0</td></tr>
+        <tr><td>Android Support Library Coordinator Layout<br><small>androidx.coordinatorlayout:coordinatorlayout</small></td><td>1.1.0</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Core</a><br><small>androidx.core:core</small></td><td>1.15.0</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Core Kotlin Extensions</a><br><small>androidx.core:core-ktx</small></td><td>1.15.0</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">RemoteViews</a><br><small>androidx.core:core-remoteviews</small></td><td>1.1.0</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">SplashScreen</a><br><small>androidx.core:core-splashscreen</small></td><td>1.0.1</td><td>Apache 2.0</td></tr>
+        <tr><td>Android Support Library Cursor Adapter<br><small>androidx.cursoradapter:cursoradapter</small></td><td>1.0.0</td><td>Apache 2.0</td></tr>
+        <tr><td>Android Support Library Custom View<br><small>androidx.customview:customview</small></td><td>1.1.0</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">androidx.customview:poolingcontainer</a><br><small>androidx.customview:customview-poolingcontainer</small></td><td>1.0.0</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">DataStore</a><br><small>androidx.datastore:datastore</small></td><td>1.1.1</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">DataStore</a><br><small>androidx.datastore:datastore-android</small></td><td>1.1.1</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">DataStore Core</a><br><small>androidx.datastore:datastore-core</small></td><td>1.1.1</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">DataStore Core</a><br><small>androidx.datastore:datastore-core-android</small></td><td>1.1.1</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">DataStore Core Okio</a><br><small>androidx.datastore:datastore-core-okio</small></td><td>1.1.1</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">DataStore Core Okio</a><br><small>androidx.datastore:datastore-core-okio-jvm</small></td><td>1.1.1</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Preferences DataStore</a><br><small>androidx.datastore:datastore-preferences</small></td><td>1.1.1</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Preferences DataStore</a><br><small>androidx.datastore:datastore-preferences-android</small></td><td>1.1.1</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Preferences DataStore Core</a><br><small>androidx.datastore:datastore-preferences-core</small></td><td>1.1.1</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Preferences DataStore Core</a><br><small>androidx.datastore:datastore-preferences-core-jvm</small></td><td>1.1.1</td><td>Apache 2.0</td></tr>
+        <tr><td>Android Support Library Document File<br><small>androidx.documentfile:documentfile</small></td><td>1.0.0</td><td>Apache 2.0</td></tr>
+        <tr><td>Android Support Library Drawer Layout<br><small>androidx.drawerlayout:drawerlayout</small></td><td>1.1.1</td><td>Apache 2.0</td></tr>
+        <tr><td>Android Support DynamicAnimation<br><small>androidx.dynamicanimation:dynamicanimation</small></td><td>1.0.0</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Android Emoji2 Compat</a><br><small>androidx.emoji2:emoji2</small></td><td>1.3.0</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Android Emoji2 Compat view helpers</a><br><small>androidx.emoji2:emoji2-views-helper</small></td><td>1.3.0</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Android Support ExifInterface</a><br><small>androidx.exifinterface:exifinterface</small></td><td>1.3.7</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Android Support Library fragment</a><br><small>androidx.fragment:fragment</small></td><td>1.5.1</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Glance</a><br><small>androidx.glance:glance</small></td><td>1.1.1</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Glance For App Widgets</a><br><small>androidx.glance:glance-appwidget</small></td><td>1.1.1</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Glance AppWidget External Protobuf</a><br><small>androidx.glance:glance-appwidget-external-protobuf</small></td><td>1.1.1</td><td>BSD 3-Clause</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Glance AppWidget Protos</a><br><small>androidx.glance:glance-appwidget-proto</small></td><td>1.1.1</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Glance Material</a><br><small>androidx.glance:glance-material3</small></td><td>1.1.1</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Android Graphics Path</a><br><small>androidx.graphics:graphics-path</small></td><td>1.0.1</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Hilt Common</a><br><small>androidx.hilt:hilt-common</small></td><td>1.2.0</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Navigation Hilt Extension</a><br><small>androidx.hilt:hilt-navigation</small></td><td>1.2.0</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Navigation Compose Hilt Integration</a><br><small>androidx.hilt:hilt-navigation-compose</small></td><td>1.2.0</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">WorkManager Hilt Extension</a><br><small>androidx.hilt:hilt-work</small></td><td>1.2.0</td><td>Apache 2.0</td></tr>
+        <tr><td>Android Support Library Interpolators<br><small>androidx.interpolator:interpolator</small></td><td>1.0.0</td><td>Apache 2.0</td></tr>
+        <tr><td>Android Support Library core utils<br><small>androidx.legacy:legacy-support-core-utils</small></td><td>1.0.0</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Lifecycle-Common</a><br><small>androidx.lifecycle:lifecycle-common</small></td><td>2.8.7</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Lifecycle-Common for Java 8</a><br><small>androidx.lifecycle:lifecycle-common-java8</small></td><td>2.8.7</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Lifecycle-Common</a><br><small>androidx.lifecycle:lifecycle-common-jvm</small></td><td>2.8.7</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Lifecycle LiveData</a><br><small>androidx.lifecycle:lifecycle-livedata</small></td><td>2.8.7</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Lifecycle LiveData Core</a><br><small>androidx.lifecycle:lifecycle-livedata-core</small></td><td>2.8.7</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">LiveData Core Kotlin Extensions</a><br><small>androidx.lifecycle:lifecycle-livedata-core-ktx</small></td><td>2.8.7</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Lifecycle Process</a><br><small>androidx.lifecycle:lifecycle-process</small></td><td>2.8.7</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Lifecycle Runtime</a><br><small>androidx.lifecycle:lifecycle-runtime</small></td><td>2.8.7</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Lifecycle Runtime</a><br><small>androidx.lifecycle:lifecycle-runtime-android</small></td><td>2.8.7</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Lifecycle Runtime Compose</a><br><small>androidx.lifecycle:lifecycle-runtime-compose</small></td><td>2.8.7</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Lifecycle Runtime Compose</a><br><small>androidx.lifecycle:lifecycle-runtime-compose-android</small></td><td>2.8.7</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Lifecycle Kotlin Extensions</a><br><small>androidx.lifecycle:lifecycle-runtime-ktx</small></td><td>2.8.7</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Lifecycle Kotlin Extensions</a><br><small>androidx.lifecycle:lifecycle-runtime-ktx-android</small></td><td>2.8.7</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Lifecycle Service</a><br><small>androidx.lifecycle:lifecycle-service</small></td><td>2.8.7</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Lifecycle ViewModel</a><br><small>androidx.lifecycle:lifecycle-viewmodel</small></td><td>2.8.7</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Lifecycle ViewModel</a><br><small>androidx.lifecycle:lifecycle-viewmodel-android</small></td><td>2.8.7</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Lifecycle ViewModel Compose</a><br><small>androidx.lifecycle:lifecycle-viewmodel-compose</small></td><td>2.8.7</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Lifecycle ViewModel Compose</a><br><small>androidx.lifecycle:lifecycle-viewmodel-compose-android</small></td><td>2.8.7</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Lifecycle ViewModel Kotlin Extensions</a><br><small>androidx.lifecycle:lifecycle-viewmodel-ktx</small></td><td>2.8.7</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Lifecycle ViewModel with SavedState</a><br><small>androidx.lifecycle:lifecycle-viewmodel-savedstate</small></td><td>2.8.7</td><td>Apache 2.0</td></tr>
+        <tr><td>Android Support Library loader<br><small>androidx.loader:loader</small></td><td>1.0.0</td><td>Apache 2.0</td></tr>
+        <tr><td>Android Support Library Local Broadcast Manager<br><small>androidx.localbroadcastmanager:localbroadcastmanager</small></td><td>1.0.0</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Media</a><br><small>androidx.media:media</small></td><td>1.7.0</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://github.com/androidx/media">Media3 common module</a><br><small>androidx.media3:media3-common</small></td><td>1.5.1</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://github.com/androidx/media">Media3 Container module</a><br><small>androidx.media3:media3-container</small></td><td>1.5.1</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://github.com/androidx/media">Media3 database module</a><br><small>androidx.media3:media3-database</small></td><td>1.5.1</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://github.com/androidx/media">Media3 DataSource module</a><br><small>androidx.media3:media3-datasource</small></td><td>1.5.1</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://github.com/androidx/media">Media3 decoder module</a><br><small>androidx.media3:media3-decoder</small></td><td>1.5.1</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://github.com/androidx/media">Media3 ExoPlayer module</a><br><small>androidx.media3:media3-exoplayer</small></td><td>1.5.1</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://github.com/androidx/media">Media3 Extractor module</a><br><small>androidx.media3:media3-extractor</small></td><td>1.5.1</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://github.com/androidx/media">Media3 Session module</a><br><small>androidx.media3:media3-session</small></td><td>1.5.1</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://github.com/androidx/media">Media3 UI module</a><br><small>androidx.media3:media3-ui</small></td><td>1.5.1</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Navigation Common</a><br><small>androidx.navigation:navigation-common</small></td><td>2.8.5</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Navigation Common Kotlin Extensions</a><br><small>androidx.navigation:navigation-common-ktx</small></td><td>2.8.5</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Compose Navigation</a><br><small>androidx.navigation:navigation-compose</small></td><td>2.8.5</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Navigation Runtime</a><br><small>androidx.navigation:navigation-runtime</small></td><td>2.8.5</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Navigation Runtime Kotlin Extensions</a><br><small>androidx.navigation:navigation-runtime-ktx</small></td><td>2.8.5</td><td>Apache 2.0</td></tr>
+        <tr><td>Android Support Palette v7<br><small>androidx.palette:palette</small></td><td>1.0.0</td><td>Apache 2.0</td></tr>
+        <tr><td>Palette Kotlin Extensions<br><small>androidx.palette:palette-ktx</small></td><td>1.0.0</td><td>Apache 2.0</td></tr>
+        <tr><td>Android Support Library Print<br><small>androidx.print:print</small></td><td>1.0.0</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Profile Installer</a><br><small>androidx.profileinstaller:profileinstaller</small></td><td>1.4.0</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Android Support RecyclerView</a><br><small>androidx.recyclerview:recyclerview</small></td><td>1.3.0</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Android Resource Inspection - Annotations</a><br><small>androidx.resourceinspection:resourceinspection-annotation</small></td><td>1.0.1</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Room-Common</a><br><small>androidx.room:room-common</small></td><td>2.6.1</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Room Kotlin Extensions</a><br><small>androidx.room:room-ktx</small></td><td>2.6.1</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Room-Runtime</a><br><small>androidx.room:room-runtime</small></td><td>2.6.1</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Saved State</a><br><small>androidx.savedstate:savedstate</small></td><td>1.2.1</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">SavedState Kotlin Extensions</a><br><small>androidx.savedstate:savedstate-ktx</small></td><td>1.2.1</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">SQLite</a><br><small>androidx.sqlite:sqlite</small></td><td>2.4.0</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">SQLite Framework Integration</a><br><small>androidx.sqlite:sqlite-framework</small></td><td>2.4.0</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Android App Startup Runtime</a><br><small>androidx.startup:startup-runtime</small></td><td>1.1.1</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Android Tracing</a><br><small>androidx.tracing:tracing</small></td><td>1.2.0</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">Transition</a><br><small>androidx.transition:transition</small></td><td>1.5.0</td><td>Apache 2.0</td></tr>
+        <tr><td>Android Support VectorDrawable<br><small>androidx.vectordrawable:vectordrawable</small></td><td>1.1.0</td><td>Apache 2.0</td></tr>
+        <tr><td>Android Support AnimatedVectorDrawable<br><small>androidx.vectordrawable:vectordrawable-animated</small></td><td>1.1.0</td><td>Apache 2.0</td></tr>
+        <tr><td>VersionedParcelable<br><small>androidx.versionedparcelable:versionedparcelable</small></td><td>1.1.1</td><td>Apache 2.0</td></tr>
+        <tr><td>Android Support Library View Pager<br><small>androidx.viewpager:viewpager</small></td><td>1.0.0</td><td>Apache 2.0</td></tr>
+        <tr><td>AndroidX Widget ViewPager2<br><small>androidx.viewpager2:viewpager2</small></td><td>1.0.0</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">WorkManager Runtime</a><br><small>androidx.work:work-runtime</small></td><td>2.9.1</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://cs.android.com/androidx/platform/frameworks/support">WorkManager Kotlin Extensions</a><br><small>androidx.work:work-runtime-ktx</small></td><td>2.9.1</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://github.com/google/accompanist/">Accompanist Drawable Painter library</a><br><small>com.google.accompanist:accompanist-drawablepainter</small></td><td>0.32.0</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://github.com/google/accompanist/">Accompanist Permissions</a><br><small>com.google.accompanist:accompanist-permissions</small></td><td>0.36.0</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://github.com/tensorflow/tensorflow/tree/master/">LiteRT</a><br><small>com.google.ai.edge.litert:litert</small></td><td>1.0.1</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://github.com/tensorflow/tensorflow/tree/master/">LiteRT</a><br><small>com.google.ai.edge.litert:litert-api</small></td><td>1.0.1</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://github.com/material-components/material-components-android">Material Components for Android</a><br><small>com.google.android.material:material</small></td><td>1.12.0</td><td>Apache 2.0</td></tr>
+        <tr><td>FindBugs-jsr305<br><small>com.google.code.findbugs:jsr305</small></td><td>3.0.2</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://github.com/google/gson/">Gson</a><br><small>com.google.code.gson:gson</small></td><td>2.11.0</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://github.com/google/dagger/">Dagger</a><br><small>com.google.dagger:dagger</small></td><td>2.55</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://github.com/google/dagger/">Dagger Lint Rules AAR Distribution</a><br><small>com.google.dagger:dagger-lint-aar</small></td><td>2.55</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://github.com/google/dagger/">Hilt Android</a><br><small>com.google.dagger:hilt-android</small></td><td>2.55</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://github.com/google/dagger/">Hilt Core</a><br><small>com.google.dagger:hilt-core</small></td><td>2.55</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://github.com/google/error-prone">error-prone annotations</a><br><small>com.google.errorprone:error_prone_annotations</small></td><td>2.28.0</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://github.com/google/guava">Guava InternalFutureFailureAccess and InternalFutures</a><br><small>com.google.guava:failureaccess</small></td><td>1.0.2</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://github.com/google/guava">Guava: Google Core Libraries for Java</a><br><small>com.google.guava:guava</small></td><td>33.3.1-android</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://github.com/google/guava">Guava ListenableFuture only</a><br><small>com.google.guava:listenablefuture</small></td><td>9999.0-empty-to-avoid-conflict-with-guava</td><td>Apache 2.0</td></tr>
+        <tr><td>J2ObjC Annotations<br><small>com.google.j2objc:j2objc-annotations</small></td><td>3.0.0</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://github.com/zxing/zxing">ZXing Core</a><br><small>com.google.zxing:core</small></td><td>3.5.3</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://github.com/JakeWharton/timber">Timber</a><br><small>com.jakewharton.timber:timber</small></td><td>5.0.1</td><td>Apache 2.0</td></tr>
+        <tr><td>onnx-runtime<br><small>com.microsoft.onnxruntime:onnxruntime-android</small></td><td>1.27.0</td><td>MIT</td></tr>
+        <tr><td><a href="https://github.com/square/okhttp">okhttp</a><br><small>com.squareup.okhttp3:okhttp</small></td><td>4.12.0</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://github.com/square/okio/">okio</a><br><small>com.squareup.okio:okio</small></td><td>3.9.0</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://github.com/square/okio/">okio</a><br><small>com.squareup.okio:okio-jvm</small></td><td>3.9.0</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://github.com/coil-kt/coil">coil</a><br><small>io.coil-kt:coil</small></td><td>2.7.0</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://github.com/coil-kt/coil">coil-base</a><br><small>io.coil-kt:coil-base</small></td><td>2.7.0</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://github.com/coil-kt/coil">coil-compose</a><br><small>io.coil-kt:coil-compose</small></td><td>2.7.0</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://github.com/coil-kt/coil">coil-compose-base</a><br><small>io.coil-kt:coil-compose-base</small></td><td>2.7.0</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://github.com/eclipse-ee4j/injection-api">Jakarta Dependency Injection</a><br><small>jakarta.inject:jakarta.inject-api</small></td><td>2.0.1</td><td>Apache 2.0</td></tr>
+        <tr><td>javax.inject<br><small>javax.inject:javax.inject</small></td><td>1</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://github.com/ijabz">jaudiotagger</a><br><small>net.jthink:jaudiotagger</small></td><td>3.0.1</td><td>LGPL 2.1 or later</td></tr>
+        <tr><td><a href="https://github.com/typetools/checker-framework.git">Checker Qual</a><br><small>org.checkerframework:checker-qual</small></td><td>3.43.0</td><td>MIT</td></tr>
+        <tr><td><a href="https://github.com/JetBrains/java-annotations">JetBrains Java Annotations</a><br><small>org.jetbrains:annotations</small></td><td>23.0.0</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://github.com/JetBrains/kotlin">Kotlin Android Extensions Runtime</a><br><small>org.jetbrains.kotlin:kotlin-android-extensions-runtime</small></td><td>1.9.22</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://github.com/JetBrains/kotlin">Parcelize Runtime</a><br><small>org.jetbrains.kotlin:kotlin-parcelize-runtime</small></td><td>1.9.22</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://github.com/JetBrains/kotlin">Kotlin Stdlib</a><br><small>org.jetbrains.kotlin:kotlin-stdlib</small></td><td>2.1.0</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://github.com/JetBrains/kotlin">Kotlin Stdlib Common</a><br><small>org.jetbrains.kotlin:kotlin-stdlib-common</small></td><td>2.1.0</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://github.com/JetBrains/kotlin">Kotlin Stdlib Jdk7</a><br><small>org.jetbrains.kotlin:kotlin-stdlib-jdk7</small></td><td>1.9.0</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://github.com/JetBrains/kotlin">Kotlin Stdlib Jdk8</a><br><small>org.jetbrains.kotlin:kotlin-stdlib-jdk8</small></td><td>1.9.0</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://github.com/Kotlin/kotlinx.coroutines">kotlinx-coroutines-android</a><br><small>org.jetbrains.kotlinx:kotlinx-coroutines-android</small></td><td>1.9.0</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://github.com/Kotlin/kotlinx.coroutines">kotlinx-coroutines-core</a><br><small>org.jetbrains.kotlinx:kotlinx-coroutines-core</small></td><td>1.9.0</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://github.com/Kotlin/kotlinx.coroutines">kotlinx-coroutines-core</a><br><small>org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm</small></td><td>1.9.0</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://github.com/Kotlin/kotlinx.serialization">kotlinx-serialization-core</a><br><small>org.jetbrains.kotlinx:kotlinx-serialization-core</small></td><td>1.7.3</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://github.com/Kotlin/kotlinx.serialization">kotlinx-serialization-core</a><br><small>org.jetbrains.kotlinx:kotlinx-serialization-core-jvm</small></td><td>1.7.3</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://github.com/Kotlin/kotlinx.serialization">kotlinx-serialization-json</a><br><small>org.jetbrains.kotlinx:kotlinx-serialization-json</small></td><td>1.7.3</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://github.com/Kotlin/kotlinx.serialization">kotlinx-serialization-json</a><br><small>org.jetbrains.kotlinx:kotlinx-serialization-json-jvm</small></td><td>1.7.3</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://github.com/jspecify/jspecify/">JSpecify annotations</a><br><small>org.jspecify:jspecify</small></td><td>1.0.0</td><td>Apache 2.0</td></tr>
+        <tr><td><a href="https://github.com/NanoHttpd/nanohttpd">NanoHttpd-Core</a><br><small>org.nanohttpd:nanohttpd</small></td><td>2.3.1</td><td>BSD 3-Clause</td></tr>
+        <tr><td><a href="https://github.com/tensorflow/tensorflow/tree/master/">TensorFlow Lite</a><br><small>org.tensorflow:tensorflow-lite</small></td><td>2.17.0</td><td>Apache 2.0</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section aria-labelledby="art">
+  <h2 id="art">Artwork</h2>
+  <div class="prose"><p>Logo and lettering: {{ credits.logo_author }}.</p></div>
+</section>
+
+<section aria-labelledby="tm">
+  <h2 id="tm">Trademarks</h2>
+  <div class="prose"><p>{{ ui.trademark_note }}</p></div>
+</section>

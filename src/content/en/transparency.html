@@ -1,0 +1,114 @@
+<h1>Transparency</h1>
+<p class="lead prose">What Fostiva does, what it asks for, who else is involved, and how to check every claim yourself. Where we cannot prove something yet, we say so.</p>
+
+<section aria-labelledby="short">
+  <h2 id="short">The short version</h2>
+  <ul class="prose">
+    <li>No ads, no trackers, no usage analytics, no account.</li>
+    <li>By design, the app itself does not connect to servers on the Internet. It talks only to devices on your local network.</li>
+    <li>Your music and your listening history stay on your phone.</li>
+    <li>Your music goes only where you send it: your speakers, or the phones you choose.</li>
+    <li>Nothing to accept: these pages are here to inform you.</li>
+  </ul>
+  <div class="note"><p><strong>Independent verification (12 December 2026):</strong> we recorded the network traffic of Fostiva 1.0.0 on a phone, in two sessions of about five minutes. Every address seen was on a local network; none was on the Internet. The details, including what this test cannot see, are in <a href="#capture">Our network test</a>.</p></div>
+</section>
+
+<section aria-labelledby="net">
+  <h2 id="net">What happens on the network</h2>
+  <div class="prose">
+    <h3>The "Internet" permission</h3>
+    <p>Android requires this permission for any app that talks to devices on a home network. That is why you see it in the list. Because those devices use plain local connections, the app is allowed to use unencrypted HTTP on the local network. Fostiva contacts no server on the Internet by design.</p>
+    <h3>Speakers on your Wi-Fi</h3>
+    <p>To play on a speaker (Sonos or UPnP/DLNA), Fostiva looks for speakers on your local network and sends them commands. The music is streamed from your phone by a small temporary server that runs only while you play on a speaker. While it runs, other devices on the same Wi-Fi that know or find its address can listen to the current track. It stops when playback stops.</p>
+    <h3>Sharing between two phones</h3>
+    <p>Songs, playlists or the app itself go directly from one phone to the other, with no server in between. Between two Fostiva phones the exchange is encrypted and files are verified. Without Fostiva (or without internet), your phone opens a temporary Wi-Fi network and a small web page, and the other person downloads from a browser: apart from the temporary Wi-Fi password, this mode is not encrypted, and anyone who joins that Wi-Fi while it is open can download the songs. The other phone sees the name you gave your phone.</p>
+    <h3>The share code</h3>
+    <p>The "with Fostiva" code is a web link. If Fostiva is installed on the other phone, Android opens it directly in the app, with no internet. Otherwise the phone opens its browser on this site (page <code>/r</code>), which can then see that a visit happened. The temporary key sits after the <code>#</code> in the link and is never sent to the site.</p>
+    <h3>Location</h3>
+    <p>Android requires location to be on to find nearby Wi-Fi devices. Fostiva never reads, stores or sends your position.</p>
+    <h3>Links that open your browser</h3>
+    <p>A few places open your browser, only when you tap them: the update banner (this site), the links on the Credits page, and one button of the player that opens a third-party site (see below). Fostiva sends nothing itself; the sites you visit see what any website sees, such as your IP address.</p>
+  </div>
+</section>
+
+<section aria-labelledby="perms">
+  <h2 id="perms">Every permission, and why</h2>
+  <p class="prose">Read from the app's manifest. Each one is requested only when needed, and you can review them in Android Settings, Apps, Fostiva, Permissions.</p>
+  <ul class="perms">
+    <li><strong>Your audio files</strong><div class="codes"><code>READ_MEDIA_AUDIO</code> <code>READ_EXTERNAL_STORAGE</code> (Android 12 and earlier)</div><span>To find and play your music. Without it Fostiva cannot read your files.</span></li>
+    <li><strong>Network and local network</strong><div class="codes"><code>INTERNET</code> <code>ACCESS_NETWORK_STATE</code> <code>ACCESS_WIFI_STATE</code> <code>CHANGE_WIFI_STATE</code> <code>CHANGE_WIFI_MULTICAST_STATE</code> <code>CHANGE_NETWORK_STATE</code></div><span>Required by Android to find and control speakers and to talk to a nearby phone. Without them, speakers and sharing stop working.</span></li>
+    <li><strong>Nearby devices and location</strong><div class="codes"><code>NEARBY_WIFI_DEVICES</code> <code>ACCESS_COARSE_LOCATION</code> <code>ACCESS_FINE_LOCATION</code></div><span>Needed by Android to create the temporary Wi-Fi link used for sharing. Your position is never read or stored. Without them, sharing is unavailable.</span></li>
+    <li><strong>Bluetooth</strong><div class="codes"><code>BLUETOOTH</code> (Android 11 and earlier) <code>BLUETOOTH_CONNECT</code></div><span>To work with Bluetooth audio devices such as a headset or a car. Without it they still play sound, but Fostiva cannot see them.</span></li>
+    <li><strong>Background playback</strong><div class="codes"><code>FOREGROUND_SERVICE</code> <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code> <code>FOREGROUND_SERVICE_DATA_SYNC</code> <code>WAKE_LOCK</code></div><span>To keep the music going with the screen off and to finish a sharing in progress. Needed by any music player.</span></li>
+    <li><strong>Scheduled background tasks</strong><div class="codes"><code>RECEIVE_BOOT_COMPLETED</code></div><span>Added by Android's WorkManager library, which Fostiva uses to schedule background work such as the DJ analysis. It lets that work resume after the phone restarts.</span></li>
+    <li><strong>Battery optimisation exemption</strong><div class="codes"><code>REQUEST_IGNORE_BATTERY_OPTIMIZATIONS</code></div><span>Optional. Asked only if you accept, to stop some phones from interrupting playback.</span></li>
+    <li><strong>Notifications</strong><div class="codes"><code>POST_NOTIFICATIONS</code></div><span>To show the player controls in the notification and on the lock screen, and sharing progress.</span></li>
+    <li><strong>NFC</strong><div class="codes"><code>NFC</code></div><span>To start a sharing by bringing two phones together. Optional: the QR code works without it.</span></li>
+  </ul>
+</section>
+
+<section aria-labelledby="data">
+  <h2 id="data">What stays on your phone</h2>
+  <div class="prose">
+    <p>Your library index, playlists, favourites, queue, listening history, DJ analyses and taste profile, your settings, and a cache of covers. A text log of what the app does is kept for 7 days; it can mention song titles and file names, and it is never sent automatically. Android's cloud backup is turned off for Fostiva. Uninstall the app or clear its storage to erase everything. Details are in the <a href="{{ link:privacy }}">privacy policy</a>.</p>
+  </div>
+</section>
+
+<section aria-labelledby="third">
+  <h2 id="third">Who else is involved</h2>
+  <div class="prose">
+    <h3>Inside the app</h3>
+    <p>No advertising, analytics or crash-reporting component, and no Google Play Services. Apart from the name lookup described in <a href="#capture">Our network test</a>, nothing in Fostiva sends information to a third party.</p>
+    <h3>Outside the app</h3>
+    <ul>
+      <li><strong>GitHub</strong> hosts this website and the downloads (Microsoft, United States). It can keep technical connection logs, such as your IP address, under its own policy.</li>
+      <li><strong>Our email provider</strong> handles the emails you send us: {{ publisher.email_provider }}.</li>
+      <li><strong>GitHub Discussions</strong>, if you choose to join our community there. It is a separate service run by GitHub, with its own account and privacy policy. This site only links to it.</li>
+      <li><strong>A third-party download button.</strong> One button of the player opens, in your browser, a YouTube downloader site (Notube), only after you accept its conditions of use. It is not part of Fostiva and Fostiva does not control it. Fostiva sends it nothing and receives nothing from it.</li>
+    </ul>
+    <p>The app's third-party code libraries are listed on <a href="{{ link:licenses }}">Licences and credits</a>.</p>
+    <p>This website sets no cookies, uses no analytics and loads nothing from other sites: no fonts, scripts, images or videos from third parties.</p>
+  </div>
+</section>
+
+<section aria-labelledby="capture">
+  <h2 id="capture">Our network test</h2>
+  <div class="prose">
+    <p>On 12 December 2026 we recorded the network traffic of Fostiva 1.0.0, the same file offered for download, on an Android 16 phone with the free tool PCAPdroid. There were two sessions of about five minutes each. In the first we started the app, scanned the library, played music, ran the DJ analysis, looked for speakers, opened the settings, help and credits pages, and let the phone rest with the screen off. In the second we looked for speakers again, shared a song with another phone through a temporary Wi-Fi network, and let the phone rest again.</p>
+    <h3>What we saw</h3>
+    <ul>
+      <li>Every address seen was a private address of a local network. None was an address on the Internet.</li>
+      <li>When it looks for speakers, Fostiva tries to reach each address of your local network on port 1400, the port used by Sonos speakers: about 250 very short connection attempts in a fraction of a second. No Sonos speaker was available during the test.</li>
+      <li>Android itself, not Fostiva, asked its network's DNS server whether it supports encrypted DNS (a request for the reserved name <code>_dns.resolver.arpa</code>). It appeared at the very start of each recording; in the second one, about two minutes before we used Fostiva.</li>
+      <li>While sharing with another phone, a reverse name lookup for the other phone's local address was sent to the DNS server. It comes from the small web-server library that Fostiva uses (NanoHTTPD 2.3.1), which asks for the name of each device that connects. It reveals only a local address, but it is a request that leaves the phone, we did not intend it, and we plan to remove it in an upcoming version.</li>
+    </ul>
+    <h3>What this test cannot show</h3>
+    <ul>
+      <li>The tool sees only what the phone sends through its own virtual connection. It does not see multicast announcements, Wi-Fi Direct, NFC, Bluetooth, or connections that come in to the phone. The content of a phone-to-phone transfer is therefore not covered.</li>
+      <li>The sessions were short and used a single phone. We did not test with a speaker, nor with every Android version.</li>
+      <li>We keep the capture files. They contain addresses from the tester's home network, so we publish this summary instead of the raw files.</li>
+    </ul>
+    <p>You can repeat the test yourself: see the next section.</p>
+  </div>
+</section>
+
+<section aria-labelledby="check">
+  <h2 id="check">Check it yourself</h2>
+  <ol class="prose">
+    <li>Open Android Settings, Apps, Fostiva, Permissions, and compare with the list above.</li>
+    <li>Analyse the APK with Exodus Privacy's open-source standalone tool, an independent analysis of the trackers inside apps.</li>
+    <li>Block Fostiva's Internet access with a firewall such as NetGuard or RethinkDNS: your music keeps playing. Speakers on your Wi-Fi may need your firewall's local-network option.</li>
+    <li>Watch the traffic with a tool such as PCAPdroid: only addresses of your own local network should appear. Android's own name-lookup requests may show up too (see Our network test above).</li>
+    <li>Read the code: it is public under {{ app.code_license }}. <a href="{{ links.source_repo }}">Source code</a></li>
+    <li>Write to us if anything looks inconsistent: <a href="{{ link:contact }}">Contact</a>.</li>
+  </ol>
+</section>
+
+<section aria-labelledby="history">
+  <h2 id="history">History of decisions that touch your privacy</h2>
+  <ul class="prose">
+    <li><strong>Version 1.0:</strong> no data collected, no third-party component, no payment, donation, advertising or sponsorship.</li>
+    <li><strong>Before the first release:</strong> the Sonos cloud sign-in was removed, and the optional face-detection library for artist images is not part of the app.</li>
+  </ul>
+  <p class="muted prose">Every change that touches your data will be added here and announced in the release notes.</p>
+</section>

@@ -1,0 +1,664 @@
+# =====================================================================
+#  FOSTIVA SITE - THE ONLY FILE YOU EDIT FOR VARIABLES
+# =====================================================================
+#  Identity, contact, legal data, releases, colours, fluid sizes, fonts,
+#  screenshots, community links, SEO, page list: everything is here.
+#  Page TEXTS are in src/content/en/*.html and src/content/fr/*.html.
+#
+#  After any change:   python build.py          (regenerates docs/)
+#  Preview:            python build.py --serve  (http://localhost:8000)
+#  New app version:    python tools/add_release.py ...   (see README)
+#
+#  In content files, {{ section.key }} inserts a value from this file.
+#  A value written "[[TODO: something]]" shows in yellow on the site and is
+#  listed in review/build-report.md until you replace it.
+#
+#  TABLE OF CONTENTS
+#    1. [site]          name, domain, languages, output folder
+#    2. [app]           facts about the Android app
+#    3. [contact]       public emails and typical reply time
+#    4. [publisher]     legal identity (mentions legales)
+#    5. [links]         external URLs, repository, APK link template
+#    6. [community]     GitHub Discussions switch
+#    7. [privacy]       policy version, retention, authority
+#    8. [credits]       who is credited (logo, developer)
+#    9. [trademark]
+#   10. [seo]           structured data
+#   11. [security_txt] [assetlinks] [signing]
+#   12. [colors.*]      colour tokens (dark and light)
+#   13. [ribbon]        decorative ribbon colours (from the app's palettes)
+#   14. [type] [fluid]  fonts and ALL sizes/spaces (fluid, with min/max limits)
+#   15. [csp]
+#   16. [ui.en] [ui.fr] labels
+#   17. [[screenshots]] carousel images
+#   18. [[releases]]    versions (newest first)
+#   19. [[pages]]       list of pages
+# =====================================================================
+
+
+# ---------------------------------------------------------------------
+# 1. SITE
+# ---------------------------------------------------------------------
+[site]
+name        = "Fostiva"
+domain      = "fostiva.com"
+base_url    = "https://fostiva.com"   # no trailing slash. Used ONLY for canonical, hreflang, Open Graph, JSON-LD, sitemap, feed.
+default_lang = "en"                   # served at /
+languages   = ["en", "fr"]            # every other language is served at /<code>/
+output_dir  = "docs"                  # GitHub Pages publishes this folder
+tagline.en  = "Free, open-source music player for Android"
+tagline.fr  = "Lecteur de musique libre et gratuit pour Android"
+og_locale.en = "en_US"
+og_locale.fr = "fr_FR"
+lang_name.en = "English"              # shown in the language switch (always in its own language)
+lang_name.fr = "Français"
+slogan.en   = "Powerful. Trustworthy. Friendly."   # splash_tagline of the app (the app keeps it in English in every language)
+slogan.fr   = "Powerful. Trustworthy. Friendly."   # change to a French version if you want one
+og_image    = "assets/og-image.png"
+favicon_svg = "assets/favicon.svg"
+touch_icon  = "assets/apple-touch-icon.png"
+
+
+# ---------------------------------------------------------------------
+# 2. APP FACTS (source: app/build.gradle.kts, AndroidManifest.xml, UpdateReminder.kt, res/values-*)
+# ---------------------------------------------------------------------
+[app]
+name         = "Fostiva"
+package      = "com.fostiva.app"
+min_android  = "8.0"                  # minSdk 26
+target_android = "15"                 # targetSdk 35
+code_license = "GPL v3"
+update_reminder_days = 20             # UpdateReminder.REMIND_AFTER_DAYS (the earlier brief said 30: the code says 20)
+interface_languages_en = "English, French, Spanish, German, Greek, Russian, Chinese and Arabic"   # res/values-* folders
+interface_languages_fr = "anglais, français, espagnol, allemand, grec, russe, chinois et arabe"
+
+
+# ---------------------------------------------------------------------
+# 3. CONTACT
+# ---------------------------------------------------------------------
+[contact]
+general  = "contact@fostiva.com"      # also used for privacy requests
+security = "security@fostiva.com"
+reply_time.en = "within a week."
+reply_time.fr = "sous une semaine."
+
+
+# ---------------------------------------------------------------------
+# 4. PUBLISHER (legal notice) - replace placeholders when you have the data
+# ---------------------------------------------------------------------
+[publisher]
+name       = "Nicolas HOSTE"
+status.en  = "a private individual publishing a non-commercial project"
+status.fr  = "particulier, éditeur d'un projet non commercial"
+siret      = "not used at launch (legal notice version A); needed only once a micro-entreprise exists (version B)"
+address    = "not published (given to the host, as French law allows for non-professional publishers); version B only"
+director   = "Nicolas HOSTE"          # publication director
+host_name  = "GitHub, Inc."
+host_address = "88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States"
+host_source = "https://www.ripe.net/membership/indices/data/us.github.html"   # public registry entry; GitHub's own agreements give the same address
+email_provider = "Infomaniak Network SA (Switzerland)"
+
+
+# ---------------------------------------------------------------------
+# 5. LINKS
+# ---------------------------------------------------------------------
+[links]
+source_repo  = "https://github.com/fostiva/fostiva"
+issues       = "https://github.com/fostiva/fostiva/issues"
+releases     = "https://github.com/fostiva/fostiva/releases"
+# Pattern of the direct APK link on GitHub Releases. {version} and {filename} are replaced by tools/add_release.py.
+# Example once the repository exists: https://github.com/fostiva/fostiva/releases/download/v{version}/{filename}
+apk_url_template = "https://github.com/fostiva/fostiva/releases/download/v{version}/{filename}"
+gpl_text     = "https://www.gnu.org/licenses/gpl-3.0.html"
+essentia_models = "https://essentia.upf.edu/models.html"
+essentia_home = "https://essentia.upf.edu/index.html"
+mtg_home     = "https://www.upf.edu/web/mtg/home"
+cc_by_nc_sa  = "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+cnil         = "https://www.cnil.fr"
+android_verification = "https://developer.android.com/developer-verification"
+unknown_sources_help = "https://support.google.com/android/answer/12123624"
+
+
+# ---------------------------------------------------------------------
+# 6. COMMUNITY (switch a channel on only once its link exists)
+#    GitHub Discussions is a third-party service: it requires a GitHub account and has its own privacy policy.
+#    The site only LINKS to it (no widget, no embed, no script).
+#    Decision 12/12/2026: GitHub Discussions is the community forum. Switch discussions_enabled to true ONLY on the day fostiva/fostiva becomes public (step 12).
+# ---------------------------------------------------------------------
+[community]
+discussions_enabled  = true
+discussions_url      = "https://github.com/orgs/fostiva/discussions"
+
+
+# ---------------------------------------------------------------------
+# 7. PRIVACY POLICY DATA
+# ---------------------------------------------------------------------
+[privacy]
+policy_version = "1.0"
+policy_date    = "2026-12-13"
+retention_contact_months = 12         # LegalIdentity.RETENTION_CONTACT_MONTHS
+authority_name = "CNIL"
+
+
+# ---------------------------------------------------------------------
+# 8. CREDITS
+# ---------------------------------------------------------------------
+[credits]
+developer   = "Nicolas HOSTE"         # decision 2026-11-26: first and last name, aligned with the app badge
+logo_author.en = "Marianne (original drawing), adapted by Nicolas"   # author is a minor: first name only; must match the box ticked in Article 4 of the assignment
+logo_author.fr = "Marianne (dessin original), adapté par Nicolas"
+
+
+# ---------------------------------------------------------------------
+# 9. TRADEMARK (from carnet-exploitation.md; never use the registered symbol)
+# ---------------------------------------------------------------------
+[trademark]
+inpi_number  = "5323665"
+filing_date.en = "23 November 2026"
+filing_date.fr = "23 novembre 2026"
+
+
+# ---------------------------------------------------------------------
+# 10. SEO (structured data, JSON-LD). Never invent ratings or download counts.
+# ---------------------------------------------------------------------
+[seo]
+app_category = "MultimediaApplication"
+author_name  = "Nicolas HOSTE"
+
+
+# ---------------------------------------------------------------------
+# 11. WELL-KNOWN FILES AND SIGNING
+# ---------------------------------------------------------------------
+[security_txt]
+expires   = "2027-05-26T00:00:00Z"    # RFC 9116: renew before this date (max 1 year ahead)
+languages = "en, fr"
+
+[assetlinks]
+# So Android opens https://fostiva.com/r links directly in the app (AndroidManifest autoVerify).
+cert_sha256 = "71:60:D6:14:FD:1F:10:16:3C:6F:26:56:BA:0C:88:3A:B6:05:C4:1A:D3:1F:6C:5B:95:AF:55:BD:C5:89:35:75"   # format AA:BB:CC:...
+
+[signing]
+cert_sha256 = "71:60:D6:14:FD:1F:10:16:3C:6F:26:56:BA:0C:88:3A:B6:05:C4:1A:D3:1F:6C:5B:95:AF:55:BD:C5:89:35:75"
+
+
+# ---------------------------------------------------------------------
+# 12. COLOURS (taken from app/.../ui/theme/Color.kt and FostivaTheme.kt)
+#     Names become CSS variables: bg -> var(--bg).  Dark is the app's main look.
+# ---------------------------------------------------------------------
+[colors.dark]
+bg          = "#0A0A0A"   # app: Black
+surface     = "#1A1A1A"   # app: Surface800
+surface_alt = "#232323"   # app: Surface700
+border      = "#2E2E2E"   # app: Surface600
+text        = "#F4F2ED"   # app: Surface100
+text_muted  = "#AAAAAA"   # app: onSurfaceVariant
+accent      = "#FF1420"   # app: FostivaCrimson
+accent_text = "#FF5A63"   # lighter crimson for links on dark (contrast >= 4.5)
+on_accent   = "#0A0A0A"   # text on a crimson button
+accent_soft = "#2E0509"   # app: FostivaCrimsonContainer (tinted background)
+focus       = "#FFD84D"
+todo_bg     = "#FFE066"
+todo_text   = "#1A1A1A"
+
+[colors.light]
+bg          = "#F4F2ED"   # app: Surface100
+surface     = "#FFFFFF"   # app: White
+surface_alt = "#E8E6E1"   # app: Surface200
+border      = "#CCCAC4"   # app: outline (light)
+text        = "#0A0A0A"
+text_muted  = "#555555"   # app: onSurfaceVariant (light)
+accent      = "#A50D16"   # app: FostivaCrimsonDark
+accent_text = "#A50D16"
+on_accent   = "#FFFFFF"
+accent_soft = "#FBE3E4"
+focus       = "#0A57D6"
+todo_bg     = "#FFE066"
+todo_text   = "#1A1A1A"
+
+[colors.meta]
+theme_color_dark  = "#0A0A0A"
+theme_color_light = "#F4F2ED"
+
+
+# ---------------------------------------------------------------------
+# 13. PALETTES for the decoration (ribbons, ripples, beams, outlines, icon bubbles).
+#     Colours come from the app's 16 scene palettes (ArtworkFallbackPalettes). Each page uses one
+#     palette (field "palette" of the page, section 19). Links and buttons always stay crimson (brand).
+#     c1..c4 become --rib-1..--rib-4. "brand" is the default.
+# ---------------------------------------------------------------------
+[ribbon]
+opacity = "0.85"
+
+[palettes.brand]
+c1 = "#FF1420"   # Fostiva crimson
+c2 = "#F59E0B"   # "Coucher de soleil"
+c3 = "#8B5CF6"   # "Violet"
+c4 = "#06B6D4"   # "Ocean"
+
+[palettes.sunset]
+c1 = "#F59E0B"
+c2 = "#EF4444"
+c3 = "#FB923C"
+c4 = "#FF1420"
+
+[palettes.violet]
+c1 = "#7C3AED"
+c2 = "#2563EB"
+c3 = "#C084FC"
+c4 = "#EC4899"
+
+[palettes.ocean]
+c1 = "#0EA5E9"
+c2 = "#06B6D4"
+c3 = "#2563EB"
+c4 = "#14B8A6"
+
+[palettes.mint]
+c1 = "#10B981"
+c2 = "#0D9488"
+c3 = "#84CC16"
+c4 = "#06B6D4"
+
+[palettes.pink]
+c1 = "#EC4899"
+c2 = "#8B5CF6"
+c3 = "#F472B6"
+c4 = "#F59E0B"
+
+[palettes.slate]      # calm palette for the serious pages (legal, privacy, security)
+c1 = "#64748B"
+c2 = "#94A3B8"
+c3 = "#475569"
+c4 = "#0EA5E9"
+
+
+# ---------------------------------------------------------------------
+# 14. TYPE AND FLUID SIZES
+#     Every size and space below is a clamp(MIN, PREFERRED, MAX): it grows smoothly with the screen
+#     width between a floor (small phones) and a ceiling (large desktops). Nothing is a fixed pixel size.
+#     Tune the first and last number of a clamp() to change the limits. Names become --text-m, --space-l...
+# ---------------------------------------------------------------------
+[type]
+font_sans = 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+font_mono = 'ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace'
+line_height = "1.6"
+heading_weight = "800"
+
+[fluid]
+# text sizes
+text_xs  = "clamp(0.82rem, 0.79rem + 0.15vw, 0.9rem)"
+text_s   = "clamp(0.92rem, 0.88rem + 0.2vw, 1.02rem)"
+text_m   = "clamp(1.02rem, 0.96rem + 0.3vw, 1.18rem)"
+text_l   = "clamp(1.18rem, 1.06rem + 0.6vw, 1.5rem)"
+text_xl  = "clamp(1.45rem, 1.2rem + 1.2vw, 2.1rem)"
+text_2xl = "clamp(1.8rem, 1.3rem + 2.4vw, 3rem)"
+text_3xl = "clamp(2rem, 1.2rem + 3vw, 3.4rem)"
+# spaces
+space_3xs = "clamp(0.25rem, 0.22rem + 0.15vw, 0.35rem)"
+space_2xs = "clamp(0.45rem, 0.4rem + 0.3vw, 0.65rem)"
+space_xs  = "clamp(0.7rem, 0.62rem + 0.45vw, 1rem)"
+space_s   = "clamp(1rem, 0.86rem + 0.7vw, 1.5rem)"
+space_m   = "clamp(1.4rem, 1.15rem + 1.2vw, 2.4rem)"
+space_l   = "clamp(2rem, 1.5rem + 2.4vw, 4rem)"
+space_xl  = "clamp(3rem, 2rem + 5vw, 7rem)"
+# layout limits
+gutter      = "clamp(1rem, 0.5rem + 3.2vw, 2.75rem)"   # side margin of the page
+page_width  = "92rem"                                  # widest the page may get
+content_max = "56rem"                                  # widest the main text column may get (pages with a side rail)
+rail_w      = "clamp(13rem, 20vw, 21rem)"              # side column (contents + illustration), wide screens only
+art_w       = "clamp(9rem, 15vw, 15rem)"               # illustration beside each feature, wide screens only
+logo_h      = "clamp(5rem, 33svh, 20rem)"              # home logo height budget: as big as the screen height allows
+prose_width = "84ch"                                   # widest a paragraph may get (readability)
+radius      = "clamp(0.75rem, 0.6rem + 0.7vw, 1.4rem)"
+radius_pill = "999px"
+phone_w     = "clamp(8.5rem, 5rem + 9vw, 12.5rem)"      # width of a phone in the carousel
+tap_min     = "2.75rem"                                # minimum touch target (WCAG 2.2: 24px, comfortable: 44px)
+
+
+# ---------------------------------------------------------------------
+# 15. CONTENT-SECURITY-POLICY (set through <meta>; GitHub Pages cannot send headers)
+# ---------------------------------------------------------------------
+[csp]
+policy = "default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'none'; font-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'"
+referrer = "no-referrer"
+
+
+# ---------------------------------------------------------------------
+# 16. INTERFACE LABELS. Reference in content as {{ ui.key }}
+# ---------------------------------------------------------------------
+[ui.en]
+skip_link      = "Skip to content"
+nav_label      = "Main menu"
+menu_button    = "Menu"
+footer_nav_label = "Legal and information"
+breadcrumb_label = "Breadcrumb"
+lang_switch_label = "Language"
+carousel_label = "Screenshots of the app"
+carousel_prev  = "Previous screenshot"
+carousel_next  = "Next screenshot"
+footer_dev     = "Developed by Nicolas HOSTE"
+footer_source  = "Source code"
+footer_license = "Code released under GPL v3"
+footer_tagline = "Made with care, shared in the open."
+trademark_note = "Android is a trademark of Google LLC. Sonos is a trademark of Sonos, Inc. Fostiva is not affiliated with or endorsed by either."
+back_home      = "Back to the home page"
+not_found_title = "Page not found"
+not_found_text  = "This page does not exist, or it has moved."
+copy_hint      = "Copy"
+toc_title      = "On this page"
+next_label     = "Next step"
+cta_download   = "Download Fostiva"
+cta_close      = "Dismiss"
+steps_progress = "steps done"
+steps_done     = "All set! Open Fostiva and enjoy your music. Something unclear? Write to us, we read everything."
+step_mark      = "Mark this step as done"
+qr_title       = "On a computer?"
+qr_text        = "Scan this code with your Android phone to open this page there and install Fostiva."
+ios_note       = "Fostiva is an Android app. It does not run on iPhone or iPad."
+feed_title     = "Fostiva releases"
+
+[ui.fr]
+skip_link      = "Aller au contenu"
+nav_label      = "Menu principal"
+menu_button    = "Menu"
+footer_nav_label = "Mentions et informations"
+breadcrumb_label = "Fil d'Ariane"
+lang_switch_label = "Langue"
+carousel_label = "Captures d'écran de l'application"
+carousel_prev  = "Capture précédente"
+carousel_next  = "Capture suivante"
+footer_dev     = "Développé par Nicolas HOSTE"
+footer_source  = "Code source"
+footer_license = "Code publié sous licence GPL v3"
+footer_tagline = "Fait avec soin, partagé à découvert."
+trademark_note = "Android est une marque de Google LLC. Sonos est une marque de Sonos, Inc. Fostiva n'est ni affilié ni approuvé par ces sociétés."
+back_home      = "Retour à l'accueil"
+not_found_title = "Page introuvable"
+not_found_text  = "Cette page n'existe pas, ou elle a été déplacée."
+copy_hint      = "Copier"
+toc_title      = "Sur cette page"
+next_label     = "Étape suivante"
+cta_download   = "Télécharger Fostiva"
+cta_close      = "Fermer"
+steps_progress = "étapes faites"
+steps_done     = "C'est prêt ! Ouvre Fostiva et profite de ta musique. Un point pas clair ? Écris-nous, nous lisons tout."
+step_mark      = "Marquer cette étape comme faite"
+qr_title       = "Sur un ordinateur ?"
+qr_text        = "Scanne ce code avec ton téléphone Android pour ouvrir cette page dessus et installer Fostiva."
+ios_note       = "Fostiva est une appli Android. Elle ne fonctionne pas sur iPhone ni iPad."
+feed_title     = "Versions de Fostiva"
+
+
+# ---------------------------------------------------------------------
+# 17. SCREENSHOTS in the home carousel (in this order).
+#     Replace the placeholder files (see tools/optimize_screens.py), then fix width/height and alt text.
+# ---------------------------------------------------------------------
+[[screenshots]]
+file = "assets/screens/screen-1.webp"
+width = 540
+height = 1200
+alt.en = "Fostiva music library on an Android phone"
+alt.fr = "Bibliothèque musicale de Fostiva sur un téléphone Android"
+
+[[screenshots]]
+file = "assets/screens/screen-2.webp"
+width = 540
+height = 1200
+alt.en = "Fostiva now-playing screen"
+alt.fr = "Écran de lecture de Fostiva"
+
+[[screenshots]]
+file = "assets/screens/screen-3.webp"
+width = 540
+height = 1200
+alt.en = "Choosing a speaker on the home network"
+alt.fr = "Choix d'une enceinte du réseau domestique"
+
+[[screenshots]]
+file = "assets/screens/screen-4.webp"
+width = 540
+height = 1200
+alt.en = "The AI DJ suggesting the next tracks"
+alt.fr = "Le DJ IA qui propose les prochains titres"
+
+[[screenshots]]
+file = "assets/screens/screen-5.webp"
+width = 540
+height = 1200
+alt.en = "Sharing music with a nearby phone"
+alt.fr = "Partage de musique avec un téléphone proche"
+
+# ---------------------------------------------------------------------
+# 18. RELEASES. Newest first. The FIRST block is "the latest version" used everywhere.
+#     Easiest way to add one:  python tools/add_release.py  (it computes the SHA-256 for you)
+# ---------------------------------------------------------------------
+# ===== RELEASES: newest first. tools/add_release.py inserts new blocks right below this line =====
+
+[[releases]]
+version = "1.0.0"
+date = "2026-12-13"
+apk_filename = "fostiva-1.0.0.apk"
+apk_url = "https://github.com/fostiva/fostiva/releases/download/v1.0.0/fostiva-1.0.0.apk"
+sha256 = "05431aa471f007712edd7aa9fbdac41d7e1de210ab0b81d5fae9ceab0b8c861f"
+size_mb = 156.2
+min_android = "8.0"
+notes.en = ["First public release."]
+notes.fr = ["Première version publique."]
+
+
+# ---------------------------------------------------------------------
+# 19. PAGES
+#     enabled = true  -> built, in the sitemap, linked from menu/footer
+#     menu    = "main" (header) | "footer" | "none"      nav.en / nav.fr = short menu label (optional, else the title)
+#     cta = false -> no floating download button on this page (serious or already-converted pages)
+#     palette = decoration palette (section 13)   next = id of the page suggested at the bottom   rail = false -> no side column
+#     noindex = true  -> asks search engines not to list it; sitemap = false -> not in sitemap.xml
+#     slug    = folder name in the URL ("" = home). Same slug in both languages.
+#     Text file of a page: src/content/<lang>/<id>.html
+#     Browser title = "<title> - Fostiva" (home uses its title as is). Keep titles < 60 and descriptions < 160 characters.
+# ---------------------------------------------------------------------
+[[pages]]
+id = "home"
+palette = "brand"
+slug = ""
+enabled = true
+menu = "none"
+title.en = "Fostiva – free, open-source music player for Android"
+title.fr = "Fostiva – lecteur de musique libre et gratuit pour Android"
+desc.en = "Fostiva plays your own music files on Android. No account, no ads, no tracking by design. Free and open source (GPL v3)."
+desc.fr = "Fostiva lit vos propres fichiers musicaux sur Android. Sans compte, sans publicité, sans pistage par conception. Libre et gratuit (GPL v3)."
+
+[[pages]]
+id = "features"
+palette = "violet"
+next = "transparency"
+slug = "features"
+enabled = true
+menu = "main"
+nav.en = "Features"
+nav.fr = "Fonctionnalités"
+title.en = "Features"
+title.fr = "Fonctionnalités"
+desc.en = "Everything Fostiva can do: local library, speakers on your network, on-device AI DJ, phone-to-phone sharing, equalizer, widgets and more."
+desc.fr = "Tout ce que Fostiva sait faire : bibliothèque locale, enceintes du réseau, DJ IA sur le téléphone, partage entre téléphones, égaliseur, widgets."
+
+[[pages]]
+id = "philosophy"
+palette = "pink"
+next = "download"
+slug = "philosophy"
+enabled = true
+menu = "main"
+nav.en = "Philosophy"
+nav.fr = "Philosophie"
+title.en = "Our philosophy"
+title.fr = "Notre philosophie"
+desc.en = "Why Fostiva exists: transparent, respectful software that can stand next to the best closed alternatives."
+desc.fr = "Pourquoi Fostiva existe : des logiciels transparents et respectueux, à la hauteur des meilleures alternatives fermées."
+
+[[pages]]
+id = "download"
+palette = "sunset"
+next = "verify"
+cta = false
+slug = "download"
+enabled = true
+menu = "main"
+nav.en = "Download"
+nav.fr = "Télécharger"
+title.en = "Download and install"
+title.fr = "Télécharger et installer"
+desc.en = "Download the Fostiva APK for Android 8.0+ and install it step by step, with Play Protect and updates explained."
+desc.fr = "Téléchargez l'APK de Fostiva pour Android 8.0+ et installez-le pas à pas, avec Play Protect et les mises à jour expliqués."
+
+[[pages]]
+id = "transparency"
+palette = "ocean"
+next = "philosophy"
+slug = "transparency"
+enabled = true
+menu = "main"
+nav.en = "Transparency"
+nav.fr = "Transparence"
+title.en = "Transparency"
+title.fr = "Transparence"
+desc.en = "What Fostiva does on the network, every permission it asks for and why, third-party components, and how to check it yourself."
+desc.fr = "Ce que Fostiva fait sur le réseau, chaque permission demandée et pourquoi, les composants tiers, et comment vérifier par vous-même."
+
+[[pages]]
+id = "get-involved"
+palette = "mint"
+next = "contact"
+slug = "get-involved"
+enabled = true
+menu = "main"
+nav.en = "Get involved"
+nav.fr = "Participer"
+title.en = "Get involved"
+title.fr = "Participer"
+desc.en = "Share ideas, report bugs, translate or contribute code. Professionals and organisations: how to offer help. Always volunteer."
+desc.fr = "Partagez vos idées, signalez des bugs, traduisez ou contribuez au code. Professionnels et organisations : proposer son aide, toujours bénévolement."
+
+[[pages]]
+id = "contact"
+palette = "pink"
+cta = false
+slug = "contact"
+enabled = true
+menu = "main"
+nav.en = "Contact"
+nav.fr = "Contact"
+title.en = "Contact the developer"
+title.fr = "Contacter le développeur"
+desc.en = "Write to the developer of Fostiva by email: questions, bugs, privacy requests or professional offers."
+desc.fr = "Écrivez au développeur de Fostiva par email : questions, bugs, demandes liées aux données ou propositions professionnelles."
+
+[[pages]]
+id = "versions"
+palette = "ocean"
+next = "verify"
+slug = "versions"
+enabled = true
+menu = "footer"
+title.en = "Versions and source code"
+title.fr = "Versions et code source"
+desc.en = "Every published version of Fostiva with its date, changes and SHA-256, plus the link to the public source code."
+desc.fr = "Toutes les versions publiées de Fostiva avec date, changements et SHA-256, et le lien vers le code source public."
+
+[[pages]]
+id = "verify"
+palette = "mint"
+next = "transparency"
+cta = false
+slug = "verify"
+enabled = true
+menu = "footer"
+title.en = "Verify your download"
+title.fr = "Vérifier votre téléchargement"
+desc.en = "Check the SHA-256 and the signing certificate of the Fostiva APK on Windows, macOS, Linux or Android, and spot a fake copy."
+desc.fr = "Vérifiez le SHA-256 et le certificat de signature de l'APK Fostiva sous Windows, macOS, Linux ou Android, et repérez une fausse copie."
+
+[[pages]]
+id = "privacy"
+palette = "slate"
+next = "transparency"
+cta = false
+slug = "privacy"
+enabled = true
+menu = "footer"
+title.en = "Privacy policy"
+title.fr = "Politique de confidentialité"
+desc.en = "How the Fostiva app and this website handle personal data, article by article, in plain language."
+desc.fr = "Comment l'application Fostiva et ce site traitent les données personnelles, article par article, en langage simple."
+
+[[pages]]
+id = "legal-notice"
+palette = "slate"
+next = "privacy"
+cta = false
+slug = "legal-notice"
+enabled = true
+menu = "footer"
+title.en = "Legal notice"
+title.fr = "Mentions légales"
+desc.en = "Publisher, publication director, hosting provider and contact of the Fostiva website."
+desc.fr = "Éditeur, directeur de la publication, hébergeur et contact du site Fostiva."
+
+[[pages]]
+id = "terms"
+palette = "slate"
+next = "licenses"
+cta = false
+slug = "terms"
+enabled = true
+menu = "footer"
+title.en = "Terms of use"
+title.fr = "Conditions d'utilisation"
+desc.en = "Short and fair terms: GPL v3 licence, no warranty, and the Fostiva name policy."
+desc.fr = "Conditions courtes et loyales : licence GPL v3, absence de garantie et politique d'utilisation du nom Fostiva."
+
+[[pages]]
+id = "licenses"
+palette = "slate"
+next = "security"
+cta = false
+slug = "licenses"
+enabled = true
+menu = "footer"
+title.en = "Licences and credits"
+title.fr = "Licences et crédits"
+desc.en = "Open-source licences, AI model credits (MTG-UPF Essentia), third-party components and artwork credits."
+desc.fr = "Licences libres, crédits des modèles d'IA (Essentia, MTG-UPF), composants tiers et crédits graphiques."
+
+[[pages]]
+id = "security"
+palette = "slate"
+next = "contact"
+cta = false
+slug = "security"
+enabled = true
+menu = "footer"
+title.en = "Security"
+title.fr = "Sécurité"
+desc.en = "Found a vulnerability in Fostiva or on this website? Here is how to report it responsibly, what to include and what to expect."
+desc.fr = "Une faille dans Fostiva ou sur ce site ? Voici comment la signaler de façon responsable, quoi inclure et à quoi vous attendre."
+
+# Technical page opened by Fostiva share links (https://fostiva.com/r#...) on a phone WITHOUT the app.
+# Not indexed, not in the sitemap. The secret key lives after the # and never reaches the server.
+[[pages]]
+id = "r"
+palette = "brand"
+rail = false
+slug = "r"
+enabled = true
+menu = "none"
+noindex = true
+sitemap = false
+title.en = "Open a Fostiva share link"
+title.fr = "Ouvrir un lien de partage Fostiva"
+desc.en = "This link was shared with Fostiva. Install Fostiva, then open the link again."
+desc.fr = "Ce lien a été partagé avec Fostiva. Installez Fostiva, puis ouvrez de nouveau le lien."
+
+# NOT PLANNED AT LAUNCH. carnet-exploitation.md (24/11/2026): launch with no revenue,
+# no donation page, no supporter circle. Do not add one without a written decision
+# AND written confirmation from MTG-UPF (the AI models are CC BY-NC-SA 4.0).

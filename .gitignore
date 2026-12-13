@@ -1,0 +1,8 @@
+# Internal files: never published
+review/
+preview/
+__pycache__/
+*.pyc
+.vscode/
+tools/android-source/
+screens-source/

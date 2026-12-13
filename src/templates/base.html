@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+{{ csp_meta }}
+<meta name="referrer" content="{{ csp.referrer }}">
+<title>{{ page.browser_title }}</title>
+<meta name="description" content="{{ page.desc }}">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="{{ colors.meta.theme_color_dark }}">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="{{ colors.meta.theme_color_light }}">
+{{ robots_meta }}
+<link rel="canonical" href="{{ page.canonical }}">
+{{ hreflang_links }}
+<link rel="icon" href="{{ root }}{{ site.favicon_svg }}" type="image/svg+xml">
+<link rel="icon" href="{{ root }}favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="{{ root }}{{ site.touch_icon }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:title" content="{{ page.browser_title }}">
+<meta property="og:description" content="{{ page.desc }}">
+<meta property="og:url" content="{{ page.canonical }}">
+<meta property="og:locale" content="{{ page.og_locale }}">
+<meta property="og:image" content="{{ site.base_url }}/{{ site.og_image }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ page.browser_title }}">
+<meta name="twitter:description" content="{{ page.desc }}">
+<meta name="twitter:image" content="{{ site.base_url }}/{{ site.og_image }}">
+<link rel="stylesheet" href="{{ root }}assets/tokens.css">
+<link rel="stylesheet" href="{{ root }}assets/style.css">
+<script src="{{ root }}assets/enhance.js" defer></script>
+{{ jsonld }}
+</head>
+<body data-pal="{{ page.pal }}" class="{{ page.layout }}">
+<a class="skip-link" href="#main">{{ ui.skip_link }}</a>
+<div class="progress" aria-hidden="true"></div>
+{{ edges }}
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="{{ link:home }}" aria-label="{{ site.name }}">{{ logo_mark }}<span class="brand-name">{{ site.name }}</span></a>
+    <nav class="main-nav" aria-label="{{ ui.nav_label }}">{{ nav_main }}</nav>
+    <div class="header-tools">
+      <div class="lang-switch" role="group" aria-label="{{ ui.lang_switch_label }}">{{ lang_switch }}</div>
+      <details class="menu-mobile"><summary>{{ ui.menu_button }}</summary><nav aria-label="{{ ui.nav_label }}">{{ nav_main }}</nav></details>
+    </div>
+  </div>
+</header>
+{{ ribbon_top }}
+<main id="main" class="wrap">
+{{ breadcrumb }}
+{{ toc_mobile }}
+<div class="layout">
+  <div class="content">
+{{ content }}
+{{ next_card }}
+  </div>
+  <aside class="rail">{{ rail }}</aside>
+</div>
+</main>
+{{ ribbon }}
+<footer class="site-footer">
+  <div class="wrap">
+    <nav class="footer-nav" aria-label="{{ ui.footer_nav_label }}">{{ nav_footer }}</nav>
+    <p class="footer-line"><a href="{{ links.source_repo }}">{{ ui.footer_source }}</a> – {{ ui.footer_license }}</p>
+    <p class="footer-line">{{ ui.footer_dev }}. {{ ui.footer_tagline }}</p>
+    <p class="footer-small">{{ ui.trademark_note }}</p>
+  </div>
+</footer>
+<aside class="sticky-cta" data-cta="{{ page.cta }}" hidden aria-label="{{ ui.cta_download }}"><a class="btn" href="{{ link:download }}">{{ icon:download }}{{ ui.cta_download }}</a><button type="button" class="cta-close" aria-label="{{ ui.cta_close }}">&times;</button></aside>
+</body>
+</html>

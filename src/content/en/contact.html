@@ -1,0 +1,36 @@
+<h1>Contact</h1>
+<p class="lead prose">Write to the developer: a question, a bug, an idea, a privacy request or an offer of help. A human reads it.</p>
+
+<section aria-labelledby="mail">
+  <h2 id="mail">Choose a topic, your email app opens</h2>
+  <ul class="contact-grid">
+    <li><a class="btn" href="{{ mailto:Fostiva - question|Hello, }}">{{ icon:chat }}A question</a></li>
+    <li><a class="btn" href="{{ mailto:Fostiva - bug report|Fostiva version:%0AAndroid version:%0APhone model:%0AWhat happened:%0AWhat I expected: }}">{{ icon:alert }}Report a bug</a></li>
+    <li><a class="btn" href="{{ mailto:Fostiva - idea|Hello, I have an idea: }}">{{ icon:sparkle }}Share an idea</a></li>
+    <li><a class="btn" href="{{ mailto:Fostiva - privacy request|Hello, I would like to exercise my rights regarding my personal data. }}">{{ icon:lock }}A privacy request</a></li>
+    <li><a class="btn" href="{{ mailto:Fostiva - professional offer|Hello, my name is... I would like to offer... }}">{{ icon:users }}A professional offer</a></li>
+  </ul>
+  <p>No email app set up? Copy the address: <code data-copy>{{ contact.general }}</code></p>
+  <p class="muted">There is no contact form on purpose: a form would send your message through a third-party service. Email goes straight to us.</p>
+</section>
+
+<section aria-labelledby="expect">
+  <h2 id="expect">What to expect</h2>
+  <div class="prose">
+    <p>Fostiva is a one-person volunteer project. Typical reply time: {{ contact.reply_time }}</p>
+    <p>For a bug, it helps to give your Fostiva version, Android version, phone model and what happened. You can also attach the logs from the app (Settings, then send logs), after checking them: they can contain song titles.</p>
+    <p>Found a security issue? Please use <a href="{{ link:security }}">Security</a> instead.</p>
+  </div>
+</section>
+
+<section aria-labelledby="data">
+  <h2 id="data">Your message and your data</h2>
+  <div class="prose">
+    <p>We use your email address and message only to answer you, and keep them for up to {{ privacy.retention_contact_months }} months after the last exchange. You can ask us to delete them at any time. See the <a href="{{ link:privacy }}">privacy policy</a>.</p>
+  </div>
+</section>
+
+<section aria-labelledby="more">
+  <h2 id="more">Prefer to talk with others?</h2>
+  <div class="prose">{{ community_links }}</div>
+</section>

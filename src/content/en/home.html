@@ -1,0 +1,100 @@
+<section class="hero">
+  <div class="hero-text">
+    {{ logo_full }}
+    {{ slogan }}
+    <h1>A music player for the files you already own.</h1>
+    <p class="lead">Fostiva is a free, open-source music player for Android. No account, no ads, no tracking, by design. Just your songs, nicely played.</p>
+    <ul class="chips">
+      <li>Free</li>
+      <li>Open source</li>
+      <li>No account</li>
+      <li>No ads</li>
+    </ul>
+    <div class="actions">
+      <a class="btn" href="{{ link:download }}">{{ icon:download }}Download for Android</a>
+      <a class="btn btn-quiet" href="{{ link:features }}">See what it can do</a>
+    </div>
+    <p class="safe-note">{{ icon:shield }}<span>Is it safe? <a href="{{ link:verify }}">Check the file yourself</a> before you install it.</span></p>
+    <p class="hero-note">Version {{ release.version }}, for Android {{ app.min_android }} and later. Fostiva is not on Google Play: you download it from this site.</p>
+  </div>
+  <div class="hero-media">
+    {{ carousel }}
+  </div>
+</section>
+
+<div class="wave-rule" aria-hidden="true"></div>
+
+<section aria-labelledby="what">
+  <h2 id="what">What it does</h2>
+  <article class="feature">
+    <div class="ico">{{ icon:note }}</div>
+    <div><h3>Plays your own music</h3>
+    <p>Browse the audio files on your phone, play them in the background and control playback from the notification or the lock screen. Tags and cover art included.</p></div>
+  </article>
+  <article class="feature">
+    <div class="ico">{{ icon:speaker }}</div>
+    <div><h3>Plays on speakers at home</h3>
+    <p>Send your music to speakers on your home network using UPnP, including some Sonos speakers. A small server on your phone streams the file to the speaker over your local network.</p></div>
+  </article>
+  <article class="feature">
+    <div class="ico">{{ icon:sparkle }}</div>
+    <div><h3>An AI DJ that lives on your phone</h3>
+    <p>It analyses your tracks with machine-learning models bundled in the app (danceability, genre, mood, instruments) and suggests how to chain them. The analysis runs on the phone and, by design, your audio is not sent anywhere.</p></div>
+  </article>
+  <article class="feature">
+    <div class="ico">{{ icon:share }}</div>
+    <div><h3>Shares with a phone next to you</h3>
+    <p>Send songs, playlists or the app itself to a friend over your local network, a hotspot or Wi-Fi Direct. The transfer between two Fostiva phones is encrypted, and starts from a QR code, an NFC tap or a link.</p></div>
+  </article>
+  <p><a href="{{ link:features }}">See every feature</a></p>
+</section>
+
+<section aria-labelledby="check">
+  <h2 id="check">Made to be checked, not just believed</h2>
+  <div class="split">
+    <div class="prose">
+      <p>Fostiva has no account system, no advertising and no analytics or crash-reporting library. We say "by design" because you should not have to take our word for it: the code is public, and the <a href="{{ link:transparency }}">Transparency page</a> lists what the app does on the network, why each permission is needed, and how to capture your phone's traffic yourself.</p>
+      <p>The app does ask for the network permission, because it has to talk to speakers and phones on your local network. That is the only reason.</p>
+    </div>
+    <div class="note">
+      <p><strong>Open source.</strong> The code is released under the {{ app.code_license }} licence. You can read it, build it and share it. <a href="{{ links.source_repo }}">Browse the source code</a></p>
+      <p><a href="{{ link:verify }}">How to verify the file you download</a></p>
+    </div>
+  </div>
+</section>
+
+<div class="wave-rule" aria-hidden="true"></div>
+
+<section aria-labelledby="why">
+  <div class="split">
+    <div>
+      <h2 id="why">Where this is going</h2>
+      <div class="prose">
+    <p>Fostiva is a first step. The aim is a small family of apps that are as good as the best closed alternatives, and open about everything they do. No tricks, no guilt-trip pop-ups, nothing hidden.</p>
+    <p><a href="{{ link:philosophy }}">Read our philosophy</a> or <a href="{{ link:get-involved }}">come and share your ideas</a>. It is all volunteer, and everyone is welcome.</p>
+      </div>
+    </div>
+    <div class="principles"><p class="muted">Our six principles:</p><ul class="chips"><li><a href="{{ link:philosophy }}#transparent-by-design">Transparent</a></li><li><a href="{{ link:philosophy }}#respectful">Respectful</a></li><li><a href="{{ link:philosophy }}#independent">Independent</a></li><li><a href="{{ link:philosophy }}#excellent">Excellent</a></li><li><a href="{{ link:philosophy }}#honest">Honest</a></li><li><a href="{{ link:philosophy }}#shared">Shared</a></li></ul></div>
+  </div>
+</section>
+
+<section aria-labelledby="go">
+  <h2 id="go">Where to next?</h2>
+  <ul class="tiles">
+    <li><a class="tile" data-pal="violet" href="{{ link:features }}"><span class="ico">{{ icon:sparkle }}</span><strong>Features</strong><span>Everything it can do</span></a></li>
+    <li><a class="tile" data-pal="sunset" href="{{ link:download }}"><span class="ico">{{ icon:download }}</span><strong>Download</strong><span>Free, installed in two minutes</span></a></li>
+    <li><a class="tile" data-pal="ocean" href="{{ link:transparency }}"><span class="ico">{{ icon:eye }}</span><strong>Transparency</strong><span>What it does, permission by permission</span></a></li>
+    <li><a class="tile" data-pal="pink" href="{{ link:philosophy }}"><span class="ico">{{ icon:heart }}</span><strong>Our philosophy</strong><span>Why it exists</span></a></li>
+    <li><a class="tile" data-pal="mint" href="{{ link:get-involved }}"><span class="ico">{{ icon:users }}</span><strong>Get involved</strong><span>Ideas, bugs, translations, help</span></a></li>
+  </ul>
+</section>
+
+<section class="band" aria-labelledby="get">
+  <div class="band-art">{{ art:rings:home-a }}</div>
+  <div class="band-text">  <h2 id="get" class="no-toc">Ready to try it?</h2>
+  <p>Free, no sign-up, about two minutes to install.</p>
+  <div class="actions">
+    <a class="btn" href="{{ link:download }}">{{ icon:download }}Download and install</a>
+  </div></div>
+  <div class="band-art">{{ art:orbit:home-b }}</div>
+</section>

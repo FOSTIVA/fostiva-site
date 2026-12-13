@@ -1,0 +1,48 @@
+<h1>Download and install Fostiva</h1>
+<p class="lead prose">Free, no sign-up. It takes about two minutes, and you only do the setup once.</p>
+
+<section aria-labelledby="latest">
+  <h2 id="latest">Latest version</h2>
+  {{ latest_release }}
+  <p class="safe-note">{{ icon:shield }}<span>Is it safe? <a href="{{ link:verify }}">Check the file yourself</a> (30 seconds on a computer).</span></p>
+  <p class="muted">Requires Android {{ app.min_android }} or later.</p>
+
+  <p class="note warn ios-note">{{ ui.ios_note }}</p>
+  <aside class="qr" aria-labelledby="qr-title"><img src="{{ root }}assets/qr-download-en.svg" width="168" height="168" alt="QR code to open the download page on your phone"><div><h2 id="qr-title" class="no-toc">{{ ui.qr_title }}</h2><p>{{ ui.qr_text }}</p></div></aside>
+</section>
+
+<section aria-labelledby="install">
+  <h2 id="install">Install it, step by step</h2>
+  <ol class="steps checkable" data-done="{{ ui.steps_done }}" data-progress="{{ ui.steps_progress }}" data-mark="{{ ui.step_mark }}">
+    <li><h3>Download the file</h3><p>Tap the download button above, in your phone's browser. The file ends with <code>.apk</code>. Your browser may warn that this type of file can be harmful: that is its standard message for any APK.</p></li>
+    <li><h3>Allow your browser to install apps</h3><p>When you open the file, Android says that your browser (or file manager) is not allowed to install unknown apps. Tap <strong>Settings</strong> and switch on <strong>Allow from this source</strong>. Menus vary by brand; look for <em>Install unknown apps</em> in Settings, under Apps or Special access. <a href="{{ links.unknown_sources_help }}">Google's help page</a> shows the usual path.</p></li>
+    <li><h3>If Play Protect speaks up</h3><p>Google Play Protect may say it does not know the app, simply because Fostiva does not come from Google Play. You can choose <strong>More details</strong>, then <strong>Install anyway</strong>. This is a good moment to have <a href="{{ link:verify }}">checked the file</a> first.</p></li>
+    <li><h3>Install and open</h3><p>Tap <strong>Install</strong>, then <strong>Open</strong>. A short guide appears on first launch. Fostiva asks for each permission only when it needs it, and explains why.</p></li>
+    <li><h3>Switch the setting back off</h3><p>Optional, but tidy: go back to the "Install unknown apps" setting and switch it off again for your browser.</p></li>
+  </ol>
+</section>
+
+<section aria-labelledby="update">
+  <h2 id="update">Updating</h2>
+  <div class="prose">
+    <p>Fostiva never updates itself and checks nothing online. After {{ app.update_reminder_days }} days it reminds you to look at this site. To update, download the latest version and install it over the old one: Android keeps your data because the app is signed with the same key. Every release is listed on the <a href="{{ link:versions }}">Versions page</a>, and you can also follow new versions with a version-tracking tool such as Obtainium (a third-party app, not affiliated with Fostiva).</p>
+  </div>
+</section>
+
+<section aria-labelledby="google">
+  <h2 id="google">A word about Google's developer verification</h2>
+  <div class="note warn">
+    <p>Google is rolling out developer verification for Android. According to Google's documentation, apps must be registered by verified developers to be installed on certified Android devices. Enforcement started on 30 September 2026 in Brazil, Indonesia, Singapore and Thailand, and is planned to expand worldwide from 2027. Unregistered apps can still be installed through an "advanced flow" or with ADB. <a href="{{ links.android_verification }}">Read Google's official page</a>, which is the reference if anything changes.</p>
+    <p>Fostiva's registration status: the package <code>com.fostiva.app</code> is registered with Google by its developer (completed on 3 December 2026), with the signing certificate whose SHA-256 fingerprint is published on the <a href="{{ link:verify }}">verification page</a>.</p>
+  </div>
+</section>
+
+<section aria-labelledby="auto">
+  <h2 id="auto">Android Auto</h2>
+  <div class="prose"><p>Android Auto may hide apps installed outside Google Play unless you turn on "Unknown sources" in Android Auto's developer settings. In our test with Android Auto's desktop head unit, Fostiva appeared with that setting on and off, but we have not yet tested it in a real car.</p></div>
+</section>
+
+<section aria-labelledby="remove">
+  <h2 id="remove">Uninstalling</h2>
+  <div class="prose"><p>Uninstall Fostiva like any app. Its data goes with it, and your music files stay exactly where they were.</p></div>
+</section>

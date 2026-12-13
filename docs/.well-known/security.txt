@@ -1,0 +1,5 @@
+Contact: mailto:security@fostiva.com
+Expires: 2027-05-26T00:00:00Z
+Preferred-Languages: en, fr
+Canonical: https://fostiva.com/.well-known/security.txt
+Policy: https://fostiva.com/security/

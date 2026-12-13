@@ -1,0 +1,21 @@
+<h1>Versions and source code</h1>
+<p class="lead prose">Every published version of Fostiva, newest first, each with its date, its changes and its SHA-256 so you can <a href="{{ link:verify }}">verify it</a>.</p>
+
+<section aria-labelledby="all">
+  <h2 id="all">All versions</h2>
+  {{ releases_list }}
+  <p class="muted prose">Older versions stay available so you can check them or go back. For fixes and improvements, use the latest one.</p>
+</section>
+
+<section aria-labelledby="src">
+  <h2 id="src">Source code</h2>
+  <div class="prose">
+    <p>Fostiva's code is public under the {{ app.code_license }} licence: read it, build it, improve it, share it.</p>
+    <ul>
+      <li><a href="{{ links.source_repo }}">Source code repository</a></li>
+      <li><a href="{{ links.releases }}">Releases on GitHub</a> (the APK files)</li>
+      <li><a href="{{ links.issues }}">Report an issue</a></li>
+    </ul>
+    <p>The public repository does not contain the AI model files: they have their own licence and are credited on the <a href="{{ link:licenses }}">Licences and credits</a> page. To build the DJ feature yourself, you need to obtain those models from their authors.</p>
+  </div>
+</section>

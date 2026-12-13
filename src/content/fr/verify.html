@@ -1,0 +1,47 @@
+<h1>Vérifier ton téléchargement</h1>
+<p class="lead prose">Un APK téléchargé sur un site doit être vérifié, et c'est une bonne habitude en général. Voici comment, en deux minutes. L'idée est simple : calculer l'empreinte du fichier et la comparer à celle que nous publions.</p>
+
+<section aria-labelledby="published">
+  <h2 id="published">Les empreintes que nous publions</h2>
+  <div class="release-card">
+    <p class="hash-row"><span class="hash-label">SHA-256 de l'APK, version {{ release.version }}</span> <code class="hash" data-copy>{{ release.sha256 }}</code></p>
+    <p class="hash-row"><span class="hash-label">SHA-256 du certificat de signature</span> <code class="hash" data-copy>{{ signing.cert_sha256 }}</code></p>
+  </div>
+  <p class="muted">L'empreinte du certificat est la même pour toutes les versions. Les versions précédentes sont sur la <a href="{{ link:versions }}">page Versions</a>, chacune avec son SHA-256. L'empreinte du certificat est aussi publiée dans un fichier technique, <a href="{{ root }}.well-known/assetlinks.json">assetlinks.json</a> : une seconde source de comparaison.</p>
+</section>
+
+<section aria-labelledby="hash">
+  <h2 id="hash">1. Vérifier le fichier (SHA-256)</h2>
+  <p>Sur un ordinateur, ouvre un terminal dans le dossier du fichier et lance la commande de ton système :</p>
+  <h3>Windows (PowerShell)</h3>
+  <pre><code>Get-FileHash .\{{ release.apk_filename }} -Algorithm SHA256</code></pre>
+  <h3>Linux</h3>
+  <pre><code>sha256sum {{ release.apk_filename }}</code></pre>
+  <h3>macOS</h3>
+  <pre><code>shasum -a 256 {{ release.apk_filename }}</code></pre>
+  <p>Compare le résultat avec l'empreinte ci-dessus. Chaque caractère doit correspondre. Majuscules et minuscules n'ont pas d'importance.</p>
+</section>
+
+<section aria-labelledby="cert">
+  <h2 id="cert">2. Vérifier qui a signé (facultatif, plus avancé)</h2>
+  <p>Le SDK Android contient un outil appelé <code>apksigner</code>. Lance :</p>
+  <pre><code>apksigner verify --print-certs {{ release.apk_filename }}</code></pre>
+  <p>Cherche la ligne qui commence par <em>Signer #1 certificate SHA-256 digest</em> et compare-la avec l'empreinte du certificat de signature ci-dessus.</p>
+</section>
+
+<section aria-labelledby="why">
+  <h2 id="why">Pourquoi c'est important</h2>
+  <div class="prose">
+    <p>Comme Fostiva ne vient pas d'une boutique d'applications, personne ne la vérifie à ta place : la preuve est entre tes mains. Si l'empreinte correspond, tu as exactement le fichier que nous avons publié. Si le certificat correspond, il a été signé avec notre clé. Android refuse aussi d'installer par-dessus l'appli existante une mise à jour signée avec une autre clé.</p>
+  </div>
+</section>
+
+<section aria-labelledby="fake">
+  <h2 id="fake">Repérer une fausse copie</h2>
+  <ul class="prose">
+    <li>Télécharge uniquement depuis <strong>{{ site.domain }}</strong> ou depuis la page GitHub Releases vers laquelle ce site renvoie. Méfie-toi des miroirs, des versions « modifiées » ou « premium » : Fostiva n'a pas de version payante.</li>
+    <li>Les empreintes doivent correspondre. Un seul caractère différent signifie un fichier différent.</li>
+    <li>Fostiva ne demande jamais de compte, de mot de passe ni de moyen de paiement.</li>
+  </ul>
+  <div class="note warn"><p><strong>Si quelque chose ne correspond pas :</strong> n'installe pas le fichier, supprime-le, et préviens-nous à <a href="mailto:{{ contact.security }}">{{ contact.security }}</a>.</p></div>
+</section>

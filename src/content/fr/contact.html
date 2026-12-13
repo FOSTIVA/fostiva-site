@@ -1,0 +1,36 @@
+<h1>Contact</h1>
+<p class="lead prose">Écris au développeur : une question, un bug, une idée, une demande liée à tes données ou une proposition d'aide. Un humain te lit.</p>
+
+<section aria-labelledby="mail">
+  <h2 id="mail">Choisis un sujet, ton appli de messagerie s'ouvre</h2>
+  <ul class="contact-grid">
+    <li><a class="btn" href="{{ mailto:Fostiva - question|Bonjour, }}">{{ icon:chat }}Une question</a></li>
+    <li><a class="btn" href="{{ mailto:Fostiva - signalement de bug|Version de Fostiva :%0AVersion d'Android :%0AModèle du téléphone :%0ACe qui s'est passé :%0ACe que j'attendais : }}">{{ icon:alert }}Signaler un bug</a></li>
+    <li><a class="btn" href="{{ mailto:Fostiva - idée|Bonjour, j'ai une idée : }}">{{ icon:sparkle }}Partager une idée</a></li>
+    <li><a class="btn" href="{{ mailto:Fostiva - demande sur mes données|Bonjour, je souhaite exercer mes droits sur mes données personnelles. }}">{{ icon:lock }}Une demande sur mes données</a></li>
+    <li><a class="btn" href="{{ mailto:Fostiva - proposition professionnelle|Bonjour, je m'appelle... Je voudrais proposer... }}">{{ icon:users }}Une proposition professionnelle</a></li>
+  </ul>
+  <p>Pas d'appli de messagerie configurée ? Copie l'adresse : <code data-copy>{{ contact.general }}</code></p>
+  <p class="muted">Il n'y a volontairement pas de formulaire de contact : un formulaire enverrait ton message via un service tiers. L'email arrive directement chez nous.</p>
+</section>
+
+<section aria-labelledby="expect">
+  <h2 id="expect">À quoi t'attendre</h2>
+  <div class="prose">
+    <p>Fostiva est un projet bénévole d'une seule personne. Délai de réponse habituel : {{ contact.reply_time }}</p>
+    <p>Pour un bug, il aide de donner ta version de Fostiva, ta version d'Android, ton modèle de téléphone et ce qui s'est passé. Tu peux aussi joindre les journaux de l'appli (Réglages, puis envoyer les journaux), après les avoir relus : ils peuvent contenir des titres de morceaux.</p>
+    <p>Tu as trouvé un problème de sécurité ? Utilise plutôt la page <a href="{{ link:security }}">Sécurité</a>.</p>
+  </div>
+</section>
+
+<section aria-labelledby="data">
+  <h2 id="data">Ton message et tes données</h2>
+  <div class="prose">
+    <p>Nous utilisons ton adresse email et ton message uniquement pour te répondre, et les conservons jusqu'à {{ privacy.retention_contact_months }} mois après le dernier échange. Tu peux nous demander de les supprimer à tout moment. Voir la <a href="{{ link:privacy }}">politique de confidentialité</a>.</p>
+  </div>
+</section>
+
+<section aria-labelledby="more">
+  <h2 id="more">Envie d'échanger avec d'autres ?</h2>
+  <div class="prose">{{ community_links }}</div>
+</section>

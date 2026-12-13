@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.fostiva.app",
+      "sha256_cert_fingerprints": [
+        "71:60:D6:14:FD:1F:10:16:3C:6F:26:56:BA:0C:88:3A:B6:05:C4:1A:D3:1F:6C:5B:95:AF:55:BD:C5:89:35:75"
+      ]
+    }
+  }
+]

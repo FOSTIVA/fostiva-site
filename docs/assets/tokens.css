@@ -1,0 +1,70 @@
+/* GENERATED from config.toml by build.py. Do not edit: change config.toml and rebuild. */
+:root {
+  --bg: #F4F2ED;
+  --surface: #FFFFFF;
+  --surface-alt: #E8E6E1;
+  --border: #CCCAC4;
+  --text: #0A0A0A;
+  --text-muted: #555555;
+  --accent: #A50D16;
+  --accent-text: #A50D16;
+  --on-accent: #FFFFFF;
+  --accent-soft: #FBE3E4;
+  --focus: #0A57D6;
+  --todo-bg: #FFE066;
+  --todo-text: #1A1A1A;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  --line-height: 1.6;
+  --heading-weight: 800;
+  --text-xs: clamp(0.82rem, 0.79rem + 0.15vw, 0.9rem);
+  --text-s: clamp(0.92rem, 0.88rem + 0.2vw, 1.02rem);
+  --text-m: clamp(1.02rem, 0.96rem + 0.3vw, 1.18rem);
+  --text-l: clamp(1.18rem, 1.06rem + 0.6vw, 1.5rem);
+  --text-xl: clamp(1.45rem, 1.2rem + 1.2vw, 2.1rem);
+  --text-2xl: clamp(1.8rem, 1.3rem + 2.4vw, 3rem);
+  --text-3xl: clamp(2rem, 1.2rem + 3vw, 3.4rem);
+  --space-3xs: clamp(0.25rem, 0.22rem + 0.15vw, 0.35rem);
+  --space-2xs: clamp(0.45rem, 0.4rem + 0.3vw, 0.65rem);
+  --space-xs: clamp(0.7rem, 0.62rem + 0.45vw, 1rem);
+  --space-s: clamp(1rem, 0.86rem + 0.7vw, 1.5rem);
+  --space-m: clamp(1.4rem, 1.15rem + 1.2vw, 2.4rem);
+  --space-l: clamp(2rem, 1.5rem + 2.4vw, 4rem);
+  --space-xl: clamp(3rem, 2rem + 5vw, 7rem);
+  --gutter: clamp(1rem, 0.5rem + 3.2vw, 2.75rem);
+  --page-width: 92rem;
+  --content-max: 56rem;
+  --rail-w: clamp(13rem, 20vw, 21rem);
+  --art-w: clamp(9rem, 15vw, 15rem);
+  --logo-h: clamp(5rem, 33svh, 20rem);
+  --prose-width: 84ch;
+  --radius: clamp(0.75rem, 0.6rem + 0.7vw, 1.4rem);
+  --radius-pill: 999px;
+  --phone-w: clamp(8.5rem, 5rem + 9vw, 12.5rem);
+  --tap-min: 2.75rem;
+  --rib-opacity: 0.85;
+}
+[data-pal="brand"] { --rib-1: #FF1420; --rib-2: #F59E0B; --rib-3: #8B5CF6; --rib-4: #06B6D4; }
+[data-pal="sunset"] { --rib-1: #F59E0B; --rib-2: #EF4444; --rib-3: #FB923C; --rib-4: #FF1420; }
+[data-pal="violet"] { --rib-1: #7C3AED; --rib-2: #2563EB; --rib-3: #C084FC; --rib-4: #EC4899; }
+[data-pal="ocean"] { --rib-1: #0EA5E9; --rib-2: #06B6D4; --rib-3: #2563EB; --rib-4: #14B8A6; }
+[data-pal="mint"] { --rib-1: #10B981; --rib-2: #0D9488; --rib-3: #84CC16; --rib-4: #06B6D4; }
+[data-pal="pink"] { --rib-1: #EC4899; --rib-2: #8B5CF6; --rib-3: #F472B6; --rib-4: #F59E0B; }
+[data-pal="slate"] { --rib-1: #64748B; --rib-2: #94A3B8; --rib-3: #475569; --rib-4: #0EA5E9; }
+@media (prefers-color-scheme: dark) {
+  :root {
+  --bg: #0A0A0A;
+  --surface: #1A1A1A;
+  --surface-alt: #232323;
+  --border: #2E2E2E;
+  --text: #F4F2ED;
+  --text-muted: #AAAAAA;
+  --accent: #FF1420;
+  --accent-text: #FF5A63;
+  --on-accent: #0A0A0A;
+  --accent-soft: #2E0509;
+  --focus: #FFD84D;
+  --todo-bg: #FFE066;
+  --todo-text: #1A1A1A;
+  }
+}

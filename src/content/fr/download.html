@@ -1,0 +1,48 @@
+<h1>Télécharger et installer Fostiva</h1>
+<p class="lead prose">Gratuit, sans inscription. Compte environ deux minutes, et tu ne fais la configuration qu'une fois.</p>
+
+<section aria-labelledby="latest">
+  <h2 id="latest">Dernière version</h2>
+  {{ latest_release }}
+  <p class="safe-note">{{ icon:shield }}<span>C'est sûr ? <a href="{{ link:verify }}">Vérifie le fichier toi-même</a> (30 secondes sur un ordinateur).</span></p>
+  <p class="muted">Nécessite Android {{ app.min_android }} ou plus récent.</p>
+
+  <p class="note warn ios-note">{{ ui.ios_note }}</p>
+  <aside class="qr" aria-labelledby="qr-title"><img src="{{ root }}assets/qr-download-fr.svg" width="168" height="168" alt="QR code pour ouvrir la page de téléchargement sur ton téléphone"><div><h2 id="qr-title" class="no-toc">{{ ui.qr_title }}</h2><p>{{ ui.qr_text }}</p></div></aside>
+</section>
+
+<section aria-labelledby="install">
+  <h2 id="install">Installer, pas à pas</h2>
+  <ol class="steps checkable" data-done="{{ ui.steps_done }}" data-progress="{{ ui.steps_progress }}" data-mark="{{ ui.step_mark }}">
+    <li><h3>Télécharge le fichier</h3><p>Touche le bouton de téléchargement ci-dessus, dans le navigateur de ton téléphone. Le fichier se termine par <code>.apk</code>. Ton navigateur peut avertir que ce type de fichier peut être dangereux : c'est son message habituel pour tout APK.</p></li>
+    <li><h3>Autorise ton navigateur à installer des applis</h3><p>Quand tu ouvres le fichier, Android indique que ton navigateur (ou gestionnaire de fichiers) n'a pas le droit d'installer des applications inconnues. Touche <strong>Paramètres</strong> et active <strong>Autoriser depuis cette source</strong>. Les menus varient selon la marque ; cherche <em>Installer des applis inconnues</em> dans les Paramètres, sous Applications ou Accès spécial. La <a href="{{ links.unknown_sources_help }}">page d'aide de Google</a> montre le chemin habituel.</p></li>
+    <li><h3>Si Play Protect s'exprime</h3><p>Google Play Protect peut dire qu'il ne connaît pas l'appli, simplement parce que Fostiva ne vient pas de Google Play. Tu peux choisir <strong>Plus de détails</strong>, puis <strong>Installer quand même</strong>. C'est un bon moment pour avoir <a href="{{ link:verify }}">vérifié le fichier</a> avant.</p></li>
+    <li><h3>Installe et ouvre</h3><p>Touche <strong>Installer</strong>, puis <strong>Ouvrir</strong>. Un court guide s'affiche au premier lancement. Fostiva ne demande chaque permission qu'au moment où elle en a besoin, et explique pourquoi.</p></li>
+    <li><h3>Désactive le réglage</h3><p>Facultatif, mais propre : retourne dans le réglage « Installer des applis inconnues » et désactive-le de nouveau pour ton navigateur.</p></li>
+  </ol>
+</section>
+
+<section aria-labelledby="update">
+  <h2 id="update">Mettre à jour</h2>
+  <div class="prose">
+    <p>Fostiva ne se met jamais à jour toute seule et ne vérifie rien en ligne. Au bout de {{ app.update_reminder_days }} jours, elle te rappelle de regarder ce site. Pour mettre à jour, télécharge la dernière version et installe-la par-dessus l'ancienne : Android conserve tes données parce que l'appli est signée avec la même clé. Toutes les versions sont listées sur la <a href="{{ link:versions }}">page Versions</a>, et tu peux aussi suivre les nouvelles versions avec un outil de suivi comme Obtainium (une appli tierce, non affiliée à Fostiva).</p>
+  </div>
+</section>
+
+<section aria-labelledby="google">
+  <h2 id="google">Un mot sur la vérification des développeurs par Google</h2>
+  <div class="note warn">
+    <p>Google déploie une vérification des développeurs pour Android. D'après sa documentation, les applis doivent être enregistrées par des développeurs vérifiés pour s'installer sur les appareils Android certifiés. L'application a commencé le 30 septembre 2026 au Brésil, en Indonésie, à Singapour et en Thaïlande, et doit s'étendre au monde entier à partir de 2027. Les applis non enregistrées peuvent encore s'installer via un « parcours avancé » ou avec ADB. <a href="{{ links.android_verification }}">Lis la page officielle de Google</a>, qui fait référence si quelque chose change.</p>
+    <p>Statut d'enregistrement de Fostiva : le paquet <code>com.fostiva.app</code> est enregistré auprès de Google par son développeur (démarche effectuée le 3 décembre 2026), avec le certificat de signature dont l'empreinte SHA-256 est publiée sur la <a href="{{ link:verify }}">page de vérification</a>.</p>
+  </div>
+</section>
+
+<section aria-labelledby="auto">
+  <h2 id="auto">Android Auto</h2>
+  <div class="prose"><p>Android Auto peut masquer les applications installées hors de Google Play tant que tu n'as pas activé « Sources inconnues » dans les paramètres développeur d'Android Auto. Dans notre test avec le simulateur d'Android Auto, Fostiva apparaissait avec ce réglage activé comme désactivé, mais nous ne l'avons pas encore testée dans une vraie voiture.</p></div>
+</section>
+
+<section aria-labelledby="remove">
+  <h2 id="remove">Désinstaller</h2>
+  <div class="prose"><p>Désinstalle Fostiva comme n'importe quelle appli. Ses données partent avec elle, et tes fichiers musicaux restent exactement où ils étaient.</p></div>
+</section>

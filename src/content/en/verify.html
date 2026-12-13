@@ -1,0 +1,47 @@
+<h1>Verify your download</h1>
+<p class="lead prose">An APK from a website should be checked, and that is a good habit in general. Here is how, in two minutes. The idea is simple: compute the file's fingerprint and compare it with the one we publish.</p>
+
+<section aria-labelledby="published">
+  <h2 id="published">The fingerprints we publish</h2>
+  <div class="release-card">
+    <p class="hash-row"><span class="hash-label">APK SHA-256, version {{ release.version }}</span> <code class="hash" data-copy>{{ release.sha256 }}</code></p>
+    <p class="hash-row"><span class="hash-label">Signing certificate SHA-256</span> <code class="hash" data-copy>{{ signing.cert_sha256 }}</code></p>
+  </div>
+  <p class="muted">The certificate fingerprint is the same for every version. Older versions are on the <a href="{{ link:versions }}">Versions page</a>, each with its own SHA-256. The certificate fingerprint is also published in a technical file, <a href="{{ root }}.well-known/assetlinks.json">assetlinks.json</a>, so there is a second place to compare.</p>
+</section>
+
+<section aria-labelledby="hash">
+  <h2 id="hash">1. Check the file (SHA-256)</h2>
+  <p>On a computer, open a terminal in the folder where the file is, and run the command for your system:</p>
+  <h3>Windows (PowerShell)</h3>
+  <pre><code>Get-FileHash .\{{ release.apk_filename }} -Algorithm SHA256</code></pre>
+  <h3>Linux</h3>
+  <pre><code>sha256sum {{ release.apk_filename }}</code></pre>
+  <h3>macOS</h3>
+  <pre><code>shasum -a 256 {{ release.apk_filename }}</code></pre>
+  <p>Compare the result with the fingerprint above. Every character must match. Letter case does not matter.</p>
+</section>
+
+<section aria-labelledby="cert">
+  <h2 id="cert">2. Check who signed it (optional, more advanced)</h2>
+  <p>The Android SDK includes a tool called <code>apksigner</code>. Run:</p>
+  <pre><code>apksigner verify --print-certs {{ release.apk_filename }}</code></pre>
+  <p>Look for the line starting with <em>Signer #1 certificate SHA-256 digest</em> and compare it with the signing certificate fingerprint above.</p>
+</section>
+
+<section aria-labelledby="why">
+  <h2 id="why">Why this matters</h2>
+  <div class="prose">
+    <p>Since Fostiva does not come from an app store, nobody checks it for you: the proof is in your hands. If the fingerprint matches, you have exactly the file we published. If the certificate matches, it was signed with our key. Android also refuses to install an update signed with a different key over the existing app.</p>
+  </div>
+</section>
+
+<section aria-labelledby="fake">
+  <h2 id="fake">How to spot a fake copy</h2>
+  <ul class="prose">
+    <li>Only download from <strong>{{ site.domain }}</strong> or from the GitHub Releases page this site links to. Be wary of mirrors, "modded" or "premium" versions: Fostiva has no paid version.</li>
+    <li>The fingerprints must match. A single different character means a different file.</li>
+    <li>Fostiva never asks for an account, a password or payment details.</li>
+  </ul>
+  <div class="note warn"><p><strong>If something does not match:</strong> do not install the file, delete it, and tell us at <a href="mailto:{{ contact.security }}">{{ contact.security }}</a>.</p></div>
+</section>

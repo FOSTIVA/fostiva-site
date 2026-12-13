@@ -1,0 +1,100 @@
+<section class="hero">
+  <div class="hero-text">
+    {{ logo_full }}
+    {{ slogan }}
+    <h1>Un lecteur de musique pour les fichiers que tu possèdes déjà.</h1>
+    <p class="lead">Fostiva est un lecteur de musique libre et gratuit pour Android. Sans compte, sans publicité, sans pistage, par conception. Juste tes morceaux, bien joués.</p>
+    <ul class="chips">
+      <li>Gratuit</li>
+      <li>Open source</li>
+      <li>Sans compte</li>
+      <li>Sans pub</li>
+    </ul>
+    <div class="actions">
+      <a class="btn" href="{{ link:download }}">{{ icon:download }}Télécharger pour Android</a>
+      <a class="btn btn-quiet" href="{{ link:features }}">Voir ce qu'elle sait faire</a>
+    </div>
+    <p class="safe-note">{{ icon:shield }}<span>C'est sûr ? <a href="{{ link:verify }}">Vérifie le fichier toi-même</a> avant de l'installer.</span></p>
+    <p class="hero-note">Version {{ release.version }}, pour Android {{ app.min_android }} et suivants. Fostiva n'est pas sur Google Play : tu la télécharges depuis ce site.</p>
+  </div>
+  <div class="hero-media">
+    {{ carousel }}
+  </div>
+</section>
+
+<div class="wave-rule" aria-hidden="true"></div>
+
+<section aria-labelledby="what">
+  <h2 id="what">Ce qu'elle fait</h2>
+  <article class="feature">
+    <div class="ico">{{ icon:note }}</div>
+    <div><h3>Lit ta propre musique</h3>
+    <p>Parcours les fichiers audio de ton téléphone, écoute-les en arrière-plan et commande la lecture depuis la notification ou l'écran verrouillé. Tags et pochettes inclus.</p></div>
+  </article>
+  <article class="feature">
+    <div class="ico">{{ icon:speaker }}</div>
+    <div><h3>Joue sur les enceintes de la maison</h3>
+    <p>Envoie ta musique vers les enceintes de ton réseau domestique via UPnP, dont certaines enceintes Sonos. Un petit serveur sur ton téléphone diffuse le fichier à l'enceinte sur ton réseau local.</p></div>
+  </article>
+  <article class="feature">
+    <div class="ico">{{ icon:sparkle }}</div>
+    <div><h3>Un DJ à base d'IA qui vit sur ton téléphone</h3>
+    <p>Il analyse tes morceaux avec des modèles d'apprentissage automatique intégrés à l'appli (dansabilité, genre, ambiance, instruments) et propose des enchaînements. L'analyse se fait sur le téléphone et, par conception, ton audio n'est envoyé nulle part.</p></div>
+  </article>
+  <article class="feature">
+    <div class="ico">{{ icon:share }}</div>
+    <div><h3>Partage avec le téléphone d'à côté</h3>
+    <p>Envoie des morceaux, des playlists ou l'appli elle-même à un ami via ton réseau local, un point d'accès ou le Wi-Fi Direct. Entre deux téléphones Fostiva, l'échange est chiffré et démarre par un QR code, un contact NFC ou un lien.</p></div>
+  </article>
+  <p><a href="{{ link:features }}">Voir toutes les fonctionnalités</a></p>
+</section>
+
+<section aria-labelledby="check">
+  <h2 id="check">Faite pour être vérifiée, pas seulement crue</h2>
+  <div class="split">
+    <div class="prose">
+      <p>Fostiva n'a ni système de compte, ni publicité, ni bibliothèque de mesure d'audience ou de rapport de plantage. Nous écrivons « par conception » parce que tu ne devrais pas avoir à nous croire sur parole : le code est public, et la <a href="{{ link:transparency }}">page Transparence</a> liste ce que l'appli fait sur le réseau, pourquoi chaque permission est demandée, et comment capturer toi-même le trafic de ton téléphone.</p>
+      <p>L'appli demande bien la permission réseau, car elle doit parler aux enceintes et aux téléphones de ton réseau local. C'est la seule raison.</p>
+    </div>
+    <div class="note">
+      <p><strong>Logiciel libre.</strong> Le code est publié sous licence {{ app.code_license }}. Tu peux le lire, le compiler et le partager. <a href="{{ links.source_repo }}">Parcourir le code source</a></p>
+      <p><a href="{{ link:verify }}">Comment vérifier le fichier que tu télécharges</a></p>
+    </div>
+  </div>
+</section>
+
+<div class="wave-rule" aria-hidden="true"></div>
+
+<section aria-labelledby="why">
+  <div class="split">
+    <div>
+      <h2 id="why">Où ça va</h2>
+      <div class="prose">
+    <p>Fostiva est un premier pas. L'objectif : une petite famille d'applications aussi bonnes que les meilleures alternatives fermées, et transparentes sur tout ce qu'elles font. Pas de piège, pas de fenêtre qui culpabilise, rien de caché.</p>
+    <p><a href="{{ link:philosophy }}">Lire notre philosophie</a> ou <a href="{{ link:get-involved }}">venir partager tes idées</a>. Tout est bénévole, et tout le monde est le bienvenu.</p>
+      </div>
+    </div>
+    <div class="principles"><p class="muted">Nos six principes :</p><ul class="chips"><li><a href="{{ link:philosophy }}#transparent-par-conception">Transparent</a></li><li><a href="{{ link:philosophy }}#respectueux">Respectueux</a></li><li><a href="{{ link:philosophy }}#independant">Indépendant</a></li><li><a href="{{ link:philosophy }}#excellent">Excellent</a></li><li><a href="{{ link:philosophy }}#honnete">Honnête</a></li><li><a href="{{ link:philosophy }}#partage">Partagé</a></li></ul></div>
+  </div>
+</section>
+
+<section aria-labelledby="go">
+  <h2 id="go">Où aller ensuite ?</h2>
+  <ul class="tiles">
+    <li><a class="tile" data-pal="violet" href="{{ link:features }}"><span class="ico">{{ icon:sparkle }}</span><strong>Fonctionnalités</strong><span>Tout ce qu'elle sait faire</span></a></li>
+    <li><a class="tile" data-pal="sunset" href="{{ link:download }}"><span class="ico">{{ icon:download }}</span><strong>Télécharger</strong><span>Gratuit, installé en deux minutes</span></a></li>
+    <li><a class="tile" data-pal="ocean" href="{{ link:transparency }}"><span class="ico">{{ icon:eye }}</span><strong>Transparence</strong><span>Ce qu'elle fait, permission par permission</span></a></li>
+    <li><a class="tile" data-pal="pink" href="{{ link:philosophy }}"><span class="ico">{{ icon:heart }}</span><strong>Notre philosophie</strong><span>Pourquoi elle existe</span></a></li>
+    <li><a class="tile" data-pal="mint" href="{{ link:get-involved }}"><span class="ico">{{ icon:users }}</span><strong>Participer</strong><span>Idées, bugs, traductions, aide</span></a></li>
+  </ul>
+</section>
+
+<section class="band" aria-labelledby="get">
+  <div class="band-art">{{ art:rings:home-a }}</div>
+  <div class="band-text">  <h2 id="get" class="no-toc">Envie d'essayer ?</h2>
+  <p>Gratuit, sans inscription, environ deux minutes pour l'installer.</p>
+  <div class="actions">
+    <a class="btn" href="{{ link:download }}">{{ icon:download }}Télécharger et installer</a>
+  </div></div>
+  <div class="band-art">{{ art:orbit:home-b }}</div>
+</section>
